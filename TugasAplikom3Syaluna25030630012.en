@@ -1,0 +1,1016 @@
+﻿% latex: \textbf{\huge MENGGAMBAR KURVA DAN GRAFIK}
+% %image% TugasAplikom3Syaluna25030630012-001.png
+% // latex: \textbf{\huge MENGGAMBAR KURVA DAN GRAFIK}
+%% latex: \textbf{\Large DUA DIMENSI (2D)}
+% %image% TugasAplikom3Syaluna25030630012-002.png
+% // latex: \textbf{\Large DUA DIMENSI (2D)}
+%% latex: \textbf{\Large DENGAN EULER MATH TOOLBOX (EMT)}
+% %image% TugasAplikom3Syaluna25030630012-003.png
+% // latex: \textbf{\Large DENGAN EULER MATH TOOLBOX (EMT)}
+% 
+% Nama: Syaluna Alga Saputri
+%% NIM: 25030630012
+%% Program Studi: Matematika
+%% Kelas: E
+%% Mata Kuliah: Aplikasi Komputer
+%% Pekam: 5-6
+% 
+% latex: \textbf{BAB I}
+% %image% TugasAplikom3Syaluna25030630012-004.png
+% // latex: \textbf{BAB I}
+%% latex: \textbf{GRAFIK FUNGSI SATU VARIABEL}
+% %image% TugasAplikom3Syaluna25030630012-005.png
+% // latex: \textbf{GRAFIK FUNGSI SATU VARIABEL}
+% 
+% Pada bab ini dibahas cara menggambar grafik fungsi satu variabel
+% menggunakan EMT. Pembahasan dimulai dari penggunaan ekspresi fungsi
+% secara langsung, kemudian fungsi yang disimpan dalam variabel, fungsi
+% numerik, dan fungsi simbolik.
+% 
+% latex: \textbf{1.1 Grafik Fungsi Satu Variabel dalam Bentuk Ekspresi Langsung}
+% %image% TugasAplikom3Syaluna25030630012-006.png
+% // latex: \textbf{1.1 Grafik Fungsi Satu Variabel dalam Bentuk Ekspresi Langsung}
+% 
+% Perintah plot2d dapat digunakan untuk menggambar grafik fungsi satu
+% variabel pada bidang koordinat dua dimensi. Fungsi dapat dituliskan
+% langsung sebagai ekspresi di dalam perintah plot2d.
+% 
+% Contoh 1 Fungsi Kuadrat Sederhana
+%% Diberikan fungsi:
+%% latex: f(x)=x^2
+% %image% TugasAplikom3Syaluna25030630012-007.png
+% // latex: f(x)=x^2
+%% Grafik akan dibuat pada interval -3 sampai 3.
+>plot2d("x^2",-3,3):
+ %image% TugasAplikom3Syaluna25030630012-008.png
+% Hasil:
+%% Grafik berbentuk parabola yang terbuka ke atas dengan titik puncak di
+% (0,0).
+% 
+% Penjelasan:
+%% "x^2" merupakan ekspresi fungsi yang akan digambar. Nilai -3 dan 3
+% menentukan batas kiri dan kanan interval sumbu-x.
+% 
+% Contoh 2 Fungsi Kuadrat
+% 
+% Diberikan fungsi:
+%% latex: f(x)=x^2-4x+3
+% %image% TugasAplikom3Syaluna25030630012-009.png
+% // latex: f(x)=x^2-4x+3
+% 
+% Grafik dibuat pada interval -1 sampai 5.
+>plot2d("x^2-4*x+3",-1,5):
+ %image% TugasAplikom3Syaluna25030630012-010.png
+% Hasil:
+%% Grafik berbentuk parabola terbuka ke atas. Titik puncaknya adalah
+% (2,-1), sedangkan grafik memotong sumbu-x di (1,0) dan (3,0).
+% 
+% Penjelasan:
+%% Ekspresi fungsi dapat langsung dimasukkan ke dalam plot2d.
+% Dibandingkan contoh sebelumnya, fungsi ini memiliki bentuk yang lebih
+% kompleks karena mengandung suku x^2, x, dan konstanta.
+% 
+% Contoh 3 Fungsi Trigonometri
+% 
+% Diberikan fungsi:
+%% latex: f(x)=\sin x
+% %image% TugasAplikom3Syaluna25030630012-011.png
+% // latex: f(x)=\sin x
+% 
+% Grafik dibuat pada interval 0 sampai 2p.
+>plot2d("sin(x)",0,2*pi):
+ %image% TugasAplikom3Syaluna25030630012-012.png
+% Hasil:
+%% Grafik menunjukkan fungsi sinus pada interval 0 sampai 2p. Pada
+% interval tersebut terlihat satu periode penuh fungsi sinus.
+% 
+% Penjelasan:
+%% Fungsi trigonometri seperti sin(x) dapat langsung digunakan dalam
+% plot2d. Konstanta pi digunakan untuk menyatakan p.
+% 
+% latex: \textbf{1.2 Grafik Fungsi Satu Variabel dengan Rumus Disimpan dalam Variabel Ekspresi}
+% %image% TugasAplikom3Syaluna25030630012-013.png
+% // latex: \textbf{1.2 Grafik Fungsi Satu Variabel dengan Rumus Disimpan dalam Variabel Ekspresi}
+% 
+% Ekspresi fungsi tidak harus langsung dituliskan di dalam plot2d.
+% Ekspresi dapat disimpan terlebih dahulu dalam sebuah variabel dan
+% kemudian digunakan untuk menggambar grafik.
+% 
+% Contoh 1 Fungsi Kubik
+%% Diberikan fungsi:
+%% latex: f(x)=x^3-x
+% %image% TugasAplikom3Syaluna25030630012-014.png
+% // latex: f(x)=x^3-x
+>expr:="x^3-x";
+>plot2d(expr,-2,2):
+ %image% TugasAplikom3Syaluna25030630012-015.png
+% Hasil:
+%% Grafik menunjukkan kurva fungsi kubik pada interval -2 sampai 2.
+% 
+% Penjelasan:
+%% Variabel expr digunakan untuk menyimpan ekspresi fungsi. Setelah
+% ekspresi disimpan, variabel tersebut dapat digunakan sebagai masukan
+% pada plot2d.
+% 
+% Contoh 2 Fungsi Kuadrat
+% 
+% Diberikan fungsi:
+%% latex: f(x)=x^2+2x-3
+% %image% TugasAplikom3Syaluna25030630012-016.png
+% // latex: f(x)=x^2+2x-3
+>expr:="x^2+2*x-3";
+>plot2d(expr,-4,2):
+ %image% TugasAplikom3Syaluna25030630012-017.png
+% Hasil:
+%% Grafik berbentuk parabola yang terbuka ke atas.
+% 
+% Penjelasan:
+%% Cara menyimpan ekspresi ke dalam variabel membuat perintah lebih mudah
+% digunakan kembali, terutama ketika ekspresi yang sama akan digunakan
+% pada beberapa perintah EMT.
+% 
+% latex: \textbf{1.3 Grafik Fungsi Satu Variabel sebagai Fungsi Numerik}
+% %image% TugasAplikom3Syaluna25030630012-018.png
+% // latex: \textbf{1.3 Grafik Fungsi Satu Variabel sebagai Fungsi Numerik}
+% 
+% Fungsi satu variabel dapat didefinisikan sebagai fungsi numerik
+% menggunakan perintah function dengan operator :=.
+% 
+% Contoh
+% 
+% Diberikan fungsi:
+%% latex: f(x)=x^2-2x-3
+% %image% TugasAplikom3Syaluna25030630012-019.png
+% // latex: f(x)=x^2-2x-3
+>function f(x):=x^2-2*x-3;
+>plot2d("f(x)",-4,4):
+ %image% TugasAplikom3Syaluna25030630012-020.png
+% Hasil:
+%% Grafik berbentuk parabola terbuka ke atas. Grafik memotong sumbu-x
+% pada x=-1 dan x=3, serta mempunyai titik puncak di (1,-4).
+% 
+% Penjelasan:
+%% Perintah function f(x):= digunakan untuk mendefinisikan fungsi
+% numerik. Setelah fungsi didefinisikan, f(x) dapat digunakan dalam
+% plot2d.
+% 
+% latex: \textbf{1.4 Grafik Fungsi Satu Variabel sebagai Fungsi Simbolik}
+% %image% TugasAplikom3Syaluna25030630012-021.png
+% // latex: \textbf{1.4 Grafik Fungsi Satu Variabel sebagai Fungsi Simbolik}
+% 
+% Selain fungsi numerik, EMT juga dapat mendefinisikan fungsi secara
+% simbolik. Fungsi simbolik didefinisikan menggunakan operator &=.
+% 
+% Contoh
+%% Diberikan fungsi:
+%% latex: f(x)=x^3-x
+% %image% TugasAplikom3Syaluna25030630012-022.png
+% // latex: f(x)=x^3-x
+>function f(x)&=x^3-x;
+>plot2d("f(x)",-2,2):
+ %image% TugasAplikom3Syaluna25030630012-023.png
+% Hasil:
+%% Grafik menunjukkan kurva fungsi kubik f(x)=x^3-x pada interval -2
+% sampai 2.
+% 
+% Penjelasan:
+%% Operator &= digunakan untuk mendefinisikan fungsi secara simbolik.
+% Bentuk simbolik memungkinkan fungsi digunakan dalam operasi matematika
+% simbolik sebelum hasilnya divisualisasikan.
+% 
+% Contoh Pengembangan Fungsi Simbolik dari Ekspresi
+% 
+% Ekspresi fungsi dapat terlebih dahulu disimpan sebagai ekspresi
+% simbolik, kemudian digunakan untuk mendefinisikan fungsi.
+>expr &=x^3-x;
+>function f(x)&=expr;
+>plot2d(&x^3-x,r=2):
+ %image% TugasAplikom3Syaluna25030630012-024.png
+% Hasil:
+%% Grafik menunjukkan fungsi kubik x^3-x pada daerah sekitar x=-2 sampai
+% x=2.
+% 
+% Penjelasan:
+%% Pada contoh ini ekspresi disimpan terlebih dahulu secara simbolik.
+% Fungsi f(x) kemudian didefinisikan berdasarkan ekspresi tersebut.
+% Bentuk ini menunjukkan bahwa EMT dapat menghubungkan perhitungan
+% simbolik dengan visualisasi grafik.
+% 
+% latex: \textbf{BAB II}
+% %image% TugasAplikom3Syaluna25030630012-025.png
+% // latex: \textbf{BAB II}
+%% latex: \textbf{BEBERAPA KURVA DAN PENGATURAN GRAFIK}
+% %image% TugasAplikom3Syaluna25030630012-026.png
+% // latex: \textbf{BEBERAPA KURVA DAN PENGATURAN GRAFIK}
+% 
+% Pada bab ini dibahas cara menggambar beberapa kurva sekaligus,
+% menampilkan beberapa grafik dalam satu bidang koordinat, serta
+% mengatur label, ukuran, warna, dan style grafik menggunakan EMT.
+% 
+% latex: \textbf{2.1 Beberapa Kurva Sekaligus}
+% %image% TugasAplikom3Syaluna25030630012-027.png
+% // latex: \textbf{2.1 Beberapa Kurva Sekaligus}
+% 
+% Beberapa kurva dapat digambarkan secara bersamaan dengan menggunakan
+% sekumpulan nilai x dan nilai fungsi yang sesuai.
+% 
+% Contoh 1 Dua Fungsi Sederhana
+%% Diberikan dua fungsi:
+%% latex: y=x
+% %image% TugasAplikom3Syaluna25030630012-028.png
+% // latex: y=x
+%% latex: y=x^2
+% %image% TugasAplikom3Syaluna25030630012-029.png
+% // latex: y=x^2
+>x:=0:0.01:1;
+>plot2d(x,x^2):
+ %image% TugasAplikom3Syaluna25030630012-030.png
+% Hasil:
+%% Grafik menampilkan dua kurva, yaitu y=x dan y=x^2, pada interval 0
+% sampai 1.
+% 
+% Penjelasan:
+%% Variabel x berisi nilai dari 0 sampai 1 dengan kenaikan 0,01. Perintah
+% plot2d(x,x^2) digunakan untuk menggambarkan kedua kumpulan nilai
+% tersebut sebagai kurva.
+% 
+% Contoh 2 Sekumpulan Fungsi Berpangkat
+%% Diberikan kumpulan fungsi:
+%% latex: y=x^n,\quad n=1,2,3,4,5
+% %image% TugasAplikom3Syaluna25030630012-031.png
+% // latex: y=x^n,\quad n=1,2,3,4,5
+%% Grafik dibuat pada interval 0 sampai 1.
+>x:=0:0.01:1;
+>n:=(1:5)';
+% Hasil:
+%% Grafik menampilkan lima kurva yang bersesuaian dengan pangkat n=1, 2,
+% 3, 4, dan 5.
+% 
+% Penjelasan:
+%% Variabel n berisi bilangan 1 sampai 5 dalam bentuk kolom. Ekspresi x^n
+% menghasilkan kumpulan fungsi berpangkat. Contoh ini memperlihatkan
+% bahwa EMT dapat menggambarkan sekumpulan kurva dengan satu perintah
+% plot2d.
+% 
+% latex: \textbf{2.2 Beberapa Kurva dalam Satu Bidang Koordinat}
+% %image% TugasAplikom3Syaluna25030630012-032.png
+% // latex: \textbf{2.2 Beberapa Kurva dalam Satu Bidang Koordinat}
+% 
+% Beberapa kurva dapat ditampilkan pada bidang koordinat yang sama. Opsi
+% >add digunakan untuk menambahkan grafik baru ke grafik yang sudah
+% dibuat.
+% 
+% Contoh 1 Fungsi Kuadrat dan Fungsi Linear
+%% Diberikan:
+%% latex: y=x^2
+% %image% TugasAplikom3Syaluna25030630012-033.png
+% // latex: y=x^2
+%% latex: y=x+1
+% %image% TugasAplikom3Syaluna25030630012-034.png
+% // latex: y=x+1
+>plot2d(x,x^n):
+ %image% TugasAplikom3Syaluna25030630012-035.png
+% Hasil:
+%% Grafik menampilkan dua kurva, yaitu y=x dan y=x^2, pada interval 0
+% sampai 1.
+% 
+% Penjelasan:
+%% Variabel x berisi nilai dari 0 sampai 1 dengan kenaikan 0,01. Perintah
+% plot2d(x,x^2) digunakan untuk menggambarkan kedua kumpulan nilai
+% tersebut sebagai kurva.
+% 
+% Contoh 2 Sekumpulan Fungsi Berpangkat
+%% Diberikan kumpulan fungsi:
+%% latex: y=x^n,\quad n=1,2,3,4,5
+% %image% TugasAplikom3Syaluna25030630012-036.png
+% // latex: y=x^n,\quad n=1,2,3,4,5
+%% Grafik dibuat pada interval 0 sampai 1.
+>x:=0:0.01:1;
+>n:=(1:5)';
+>plot2d(x,x^n):
+ %image% TugasAplikom3Syaluna25030630012-037.png
+% Hasil:
+%% Grafik menampilkan lima kurva yang bersesuaian dengan pangkat n=1, 2,
+% 3, 4, dan 5.
+% 
+% Penjelasan:
+%% Variabel n berisi bilangan 1 sampai 5 dalam bentuk kolom. Ekspresi x^n
+% menghasilkan kumpulan fungsi berpangkat. Contoh ini memperlihatkan
+% bahwa EMT dapat menggambarkan sekumpulan kurva dengan satu perintah
+% plot2d.
+% 
+% latex: \textbf{2.2 Beberapa Kurva dalam Satu Bidang Koordinat}
+% %image% TugasAplikom3Syaluna25030630012-038.png
+% // latex: \textbf{2.2 Beberapa Kurva dalam Satu Bidang Koordinat}
+% 
+% Beberapa kurva dapat ditampilkan pada bidang koordinat yang sama. Opsi
+% >add digunakan untuk menambahkan grafik baru ke grafik yang sudah
+% dibuat.
+% 
+% Contoh 1 Fungsi Kuadrat dan Fungsi Linear
+%% Diberikan:
+%% latex: y=x^2
+% %image% TugasAplikom3Syaluna25030630012-039.png
+% // latex: y=x^2
+%% latex: y=x+1
+% %image% TugasAplikom3Syaluna25030630012-040.png
+% // latex: y=x+1
+>plot2d("x^2",-2,2):
+ %image% TugasAplikom3Syaluna25030630012-041.png
+>plot2d("x+1",>add):
+ %image% TugasAplikom3Syaluna25030630012-042.png
+% Hasil:
+%% Grafik parabola y=x^2 dan garis y=x+1 ditampilkan pada bidang
+% koordinat yang sama.
+% 
+% Penjelasan:
+%% Perintah pertama menggambar fungsi kuadrat. Perintah kedua menggunakan
+% opsi >add sehingga grafik fungsi linear ditambahkan tanpa menghapus
+% grafik sebelumnya.
+% 
+% Contoh 2 Fungsi dan Garis Singgung
+%% Diberikan fungsi:
+%% latex: f(x)=x^2e^{-x}
+% %image% TugasAplikom3Syaluna25030630012-043.png
+% // latex: f(x)=x^2e^{-x}
+% 
+% Turunan pertama digunakan untuk menentukan persamaan garis singgung
+% pada x=1. Persamaan garis singgung secara umum adalah:
+%% latex: T(x)=f(a)+f'(a)(x-a)
+% %image% TugasAplikom3Syaluna25030630012-044.png
+% // latex: T(x)=f(a)+f'(a)(x-a)
+%% Pada contoh ini digunakan a=1.
+>function f(x)&=x^2*exp(-x);
+>function df(x)&=diff(f(x),x);
+>function T(x)&=f(1)+df(1)*(x-1);
+>plot2d("f(x)",a=-1,b=2,c=0,d=1,thickness=2,grid=3):
+ %image% TugasAplikom3Syaluna25030630012-045.png
+>plot2d("T(x)",>add,thickness=2,color=blue,style="--"):
+ %image% TugasAplikom3Syaluna25030630012-046.png
+% Hasil:
+%% Grafik menampilkan fungsi f(x) dan garis singgungnya pada x=1 dalam
+% satu bidang koordinat.
+% 
+% Penjelasan:
+%% Perintah diff(f(x),x) digunakan untuk menentukan turunan fungsi f(x).
+% Fungsi T(x) menyatakan persamaan garis singgung. Opsi >add menambahkan
+% garis singgung ke grafik fungsi. Opsi thickness mengatur ketebalan
+% garis, color menentukan warna, dan style="--" membuat garis
+% putus-putus.
+% 
+% latex: \textbf{2.3 Label Sumbu, Label Kurva, dan Legend}
+% %image% TugasAplikom3Syaluna25030630012-047.png
+% // latex: \textbf{2.3 Label Sumbu, Label Kurva, dan Legend}
+% 
+% Judul dan label sumbu dapat ditambahkan agar grafik lebih mudah
+% dibaca. Legend atau keterangan grafik digunakan untuk membedakan kurva
+% yang ditampilkan.
+>plot2d("f(x)",a=-1,b=2,c=0,d=1,title="Fungsi dan Garis Singgung",xl="x",yl="y",thickness=2,grid=3):
+ %image% TugasAplikom3Syaluna25030630012-048.png
+>plot2d("T(x)",>add,thickness=2,color=blue,style="--"):
+ %image% TugasAplikom3Syaluna25030630012-049.png
+>labelbox(["Fungsi f(x)","Garis Singgung"],colors=[black,blue],styles=["-","--"]):
+ %image% TugasAplikom3Syaluna25030630012-050.png
+% Hasil:
+%% Grafik menampilkan judul, label sumbu-x dan sumbu-y, serta keterangan
+% untuk membedakan fungsi dan garis singgung.
+% 
+% Penjelasan:
+%% title digunakan untuk memberi judul grafik. xl dan yl menentukan label
+% sumbu horizontal dan vertikal. Perintah labelbox menampilkan
+% keterangan kurva, sedangkan colors dan styles mengatur warna serta
+% bentuk garis pada legend.
+% 
+% latex: \textbf{2.4 Ukuran Gambar, Style, dan Warna Kurva}
+% %image% TugasAplikom3Syaluna25030630012-051.png
+% // latex: \textbf{2.4 Ukuran Gambar, Style, dan Warna Kurva}
+% 
+% Tampilan grafik dapat diatur melalui beberapa opsi, antara lain
+% thickness untuk ketebalan garis, color untuk warna, dan style untuk
+% bentuk garis.
+% 
+% Contoh 1 Mengubah Warna dan Ketebalan Garis
+%% Diberikan fungsi:
+%% latex: f(x)=x^3-x
+% %image% TugasAplikom3Syaluna25030630012-052.png
+% // latex: f(x)=x^3-x
+>plot2d("x^3-x",a=-2,b=2,c=-2,d=2,xl="x",yl="f(x)",thickness=3,color=red,style="-"):
+ %image% TugasAplikom3Syaluna25030630012-053.png
+% Hasil:
+%% Grafik fungsi kubik ditampilkan dengan garis merah yang lebih tebal.
+% 
+% Penjelasan:
+%% Batas a dan b menentukan interval sumbu-x, sedangkan c dan d
+% menentukan batas tampilan sumbu-y. Opsi thickness=3 mengatur ketebalan
+% garis, color=red memberikan warna merah, dan style="-" menunjukkan
+% garis penuh.
+% 
+% Contoh 2 — Mengatur Ukuran Tampilan
+%% Ukuran font dan jendela grafik dapat diatur menggunakan setfont dan
+% window.
+>setfont(10pt,8cm);
+>window(100,0,1000,900);
+>plot2d("x^3-x",xl="x",yl="y=x^3-x"):
+ %image% TugasAplikom3Syaluna25030630012-054.png
+>reset:
+ %image% TugasAplikom3Syaluna25030630012-055.png
+% Hasil:
+%% Grafik ditampilkan dengan pengaturan font dan ukuran jendela yang
+% telah ditentukan.
+% 
+% Penjelasan:
+%% Perintah setfont digunakan untuk mengatur font pada tampilan grafik,
+% sedangkan window mengatur ukuran jendela. Perintah reset digunakan
+% untuk mengembalikan pengaturan setelah contoh selesai.
+% 
+% latex: \textbf{2.5 Sekumpulan Kurva dengan Satu plot2d}
+% %image% TugasAplikom3Syaluna25030630012-056.png
+% // latex: \textbf{2.5 Sekumpulan Kurva dengan Satu plot2d}
+% 
+% Selain menambahkan grafik satu per satu menggunakan >add, beberapa
+% kurva dapat dibuat sekaligus dalam satu perintah plot2d.
+>x:=-1:0.01:1;
+>n:=(1:5)';
+>plot2d(x,x^n):
+ %image% TugasAplikom3Syaluna25030630012-057.png
+% Hasil:
+%% Grafik menampilkan sekumpulan kurva dengan pangkat n=1 sampai n=5 pada
+% interval -1 sampai 1.
+% 
+% Penjelasan:
+%% Variabel x menyimpan nilai dari -1 sampai 1 dengan kenaikan 0,01.
+% Variabel n berisi pangkat 1 sampai 5. Perintah plot2d(x,x^n) digunakan
+% untuk menggambar kumpulan kurva tersebut secara bersamaan.
+% 
+% latex: \textbf{BAB III}
+% %image% TugasAplikom3Syaluna25030630012-058.png
+% // latex: \textbf{BAB III}
+%% latex: \textbf{GRAFIK INTERAKTIF DAN BERBAGAI JENIS KURVA}
+% %image% TugasAplikom3Syaluna25030630012-059.png
+% // latex: \textbf{GRAFIK INTERAKTIF DAN BERBAGAI JENIS KURVA}
+% 
+% Pada bab ini dibahas penggunaan EMT untuk membuat grafik interaktif,
+% menggambar kurva parametrik, menggambarkan kurva implisit, serta
+% memvisualisasikan fungsi kompleks pada bidang koordinat.
+% 
+% latex: \textbf{3.1 Grafik Kurva Interaktif}
+% %image% TugasAplikom3Syaluna25030630012-060.png
+% // latex: \textbf{3.1 Grafik Kurva Interaktif}
+% 
+% Grafik interaktif memungkinkan pengguna mengubah tampilan grafik
+% secara langsung. EMT menyediakan opsi >user untuk mengaktifkan mode
+% interaktif pada grafik.
+% 
+% Contoh 1 Grafik Fungsi Kuadrat
+%% Diberikan fungsi:
+%% latex: f(x)=x^2
+% %image% TugasAplikom3Syaluna25030630012-061.png
+% // latex: f(x)=x^2
+>plot2d("x^2",-3,3,>user):
+ %image% TugasAplikom3Syaluna25030630012-062.png
+% Hasil:
+%% Grafik fungsi kuadrat ditampilkan dalam mode interaktif sehingga
+% tampilan grafik dapat diubah menggunakan kontrol yang tersedia.
+% 
+% Penjelasan:
+%% Opsi >user digunakan untuk membuka grafik dalam mode interaktif.
+% Pengguna dapat mengubah pembesaran dan menggeser tampilan untuk
+% mengamati bagian grafik tertentu.
+% 
+% Contoh 2 Grafik dengan Parameter
+%% Diberikan fungsi:
+%% latex: y=a+bx+x^2
+% %image% TugasAplikom3Syaluna25030630012-063.png
+% // latex: y=a+bx+x^2
+%% dengan nilai awal a=2 dan b=3.
+>a:=2;
+>b:=3;
+>plot2d("a+b*x+x^2",a=-3,b=3,>user):
+ %image% TugasAplikom3Syaluna25030630012-064.png
+% Hasil:
+%% Grafik fungsi kuadrat ditampilkan dalam mode interaktif.
+% 
+% Penjelasan:
+%% Parameter a dan b menentukan bentuk fungsi. Dengan mode interaktif,
+% pengguna dapat mengamati grafik serta mengubah tampilan menggunakan
+% kontrol yang tersedia. Perintah ini merupakan pengembangan dari contoh
+% grafik interaktif sederhana.
+% 
+% latex: \textbf{3.2 Kurva Fungsi Parametrik}
+% %image% TugasAplikom3Syaluna25030630012-065.png
+% // latex: \textbf{3.2 Kurva Fungsi Parametrik}
+% 
+% Kurva parametrik dinyatakan menggunakan parameter t. Koordinat x dan y
+% masing-masing ditulis sebagai fungsi dari t:
+%% latex: x=x(t)
+% %image% TugasAplikom3Syaluna25030630012-066.png
+% // latex: x=x(t)
+%% latex: y=y(t)
+% %image% TugasAplikom3Syaluna25030630012-067.png
+% // latex: y=y(t)
+% 
+% Contoh 1 Lingkaran Satuan
+% 
+% Persamaan parametrik lingkaran satuan adalah:
+%% latex: x=\cos t
+% %image% TugasAplikom3Syaluna25030630012-068.png
+% // latex: x=\cos t
+%% latex: y=\sin t
+% %image% TugasAplikom3Syaluna25030630012-069.png
+% // latex: y=\sin t
+%% dengan:
+%% latex: 0\leq t\leq 2\pi
+% %image% TugasAplikom3Syaluna25030630012-070.png
+% // latex: 0\leq t\leq 2\pi
+>t:=linspace(0,2*pi,1000);
+>plot2d(cos(t),sin(t),r=1,grid=0,thickness=2):
+ %image% TugasAplikom3Syaluna25030630012-071.png
+% Hasil:
+%% Grafik membentuk lingkaran berpusat di (0,0) dengan jari-jari 1.
+% 
+% Penjelasan:
+%% linspace(0,2*pi,1000) menghasilkan 1000 nilai parameter dari 0 sampai
+% 2p. Nilai cos(t) menjadi koordinat x, sedangkan sin(t) menjadi
+% koordinat y. Opsi r=1 mengatur skala tampilan agar lingkaran terlihat
+% dengan perbandingan sumbu yang sesuai.
+% 
+% Contoh 2 Kurva Parametrik Berbentuk Elips
+%% Diberikan persamaan parametrik:
+%% latex: x=2\cos t
+% %image% TugasAplikom3Syaluna25030630012-072.png
+% // latex: x=2\cos t
+%% latex: y=\sin t
+% %image% TugasAplikom3Syaluna25030630012-073.png
+% // latex: y=\sin t
+%% dengan:
+%% latex: 0\leq t\leq 2\pi
+% %image% TugasAplikom3Syaluna25030630012-074.png
+% // latex: 0\leq t\leq 2\pi
+>t:=linspace(0,2*pi,1000);
+>plot2d(2*cos(t),sin(t),r=2,grid=3,thickness=2):
+ %image% TugasAplikom3Syaluna25030630012-075.png
+% Hasil:
+%% Grafik membentuk elips yang memanjang secara horizontal.
+% 
+% Penjelasan:
+%% Koordinat x memiliki faktor 2, sedangkan koordinat y tidak. Akibatnya,
+% jangkauan horizontal kurva lebih besar daripada jangkauan vertikalnya.
+% 
+% latex: \textbf{3.3 Kurva Fungsi Implisit}
+% %image% TugasAplikom3Syaluna25030630012-076.png
+% // latex: \textbf{3.3 Kurva Fungsi Implisit}
+% 
+% Persamaan implisit menyatakan hubungan antara x dan y tanpa harus
+% menuliskan y sebagai fungsi eksplisit dari x. Salah satu bentuknya
+% adalah:
+%% latex: f(x,y)=c
+% %image% TugasAplikom3Syaluna25030630012-077.png
+% // latex: f(x,y)=c
+% 
+% Contoh 1 Lingkaran
+%% Diberikan:
+%% latex: f(x,y)=x^2+y^2
+% %image% TugasAplikom3Syaluna25030630012-078.png
+% // latex: f(x,y)=x^2+y^2
+%% Untuk memperoleh lingkaran dengan jari-jari 2 digunakan persamaan:
+%% latex: x^2+y^2=4
+% %image% TugasAplikom3Syaluna25030630012-079.png
+% // latex: x^2+y^2=4
+>function f(x,y):=x^2+y^2;
+>plot2d("f",a=-3,b=3,c=-3,d=3,level=4,grid=3,thickness=2):
+ %image% TugasAplikom3Syaluna25030630012-080.png
+% Hasil:
+%% Grafik membentuk lingkaran dengan pusat (0,0) dan jari-jari 2.
+% 
+% Penjelasan:
+%% Fungsi f(x,y) didefinisikan sebagai x^2+y^2. Opsi level=4 meminta EMT
+% menampilkan kurva dengan nilai fungsi sama dengan 4. Dengan demikian,
+% kurva yang terbentuk memenuhi x^2+y^2=4.
+% 
+% Contoh 2 Kurva Implisit x^y=y^x
+%% Diberikan:
+%% latex: f(x,y)=x^y-y^x
+% %image% TugasAplikom3Syaluna25030630012-081.png
+% // latex: f(x,y)=x^y-y^x
+%% Kurva yang dicari memenuhi:
+%% latex: x^y=y^x
+% %image% TugasAplikom3Syaluna25030630012-082.png
+% // latex: x^y=y^x
+>function f(x,y):=x^y-y^x;
+>plot2d("f",a=0,b=5,c=0,d=5,n=100,level=0,>hue,>spectral,contourcolor=red,contourwidth=3):
+ %image% TugasAplikom3Syaluna25030630012-083.png
+% Hasil:
+%% Grafik menunjukkan kurva level nol dari f(x,y)=x^y-y^x pada daerah
+% yang ditentukan.
+% 
+% Penjelasan:
+%% Karena persamaan yang dicari adalah x^y=y^x, maka x^y-y^x=0. Oleh
+% sebab itu, digunakan level=0. Opsi >hue dan >spectral mengatur
+% tampilan warna, sedangkan contourcolor dan contourwidth mengatur warna
+% serta ketebalan garis kontur.
+% 
+% latex: \textbf{3.4 Kurva Fungsi Kompleks}
+% %image% TugasAplikom3Syaluna25030630012-084.png
+% // latex: \textbf{3.4 Kurva Fungsi Kompleks}
+% 
+% Bilangan kompleks dapat dinyatakan dalam bentuk:
+%% latex: z=a+bi
+% %image% TugasAplikom3Syaluna25030630012-085.png
+% // latex: z=a+bi
+% 
+% dengan a sebagai bagian real, b sebagai koefisien bagian imajiner, dan
+% i sebagai satuan imajiner yang memenuhi:
+%% latex: i^2=-1
+% %image% TugasAplikom3Syaluna25030630012-086.png
+% // latex: i^2=-1
+% 
+% Fungsi kompleks dapat divisualisasikan dengan menggambarkan hasil
+% pemetaan bilangan kompleks pada bidang kompleks.
+% 
+% Contoh 1 Fungsi Kompleks w=z^2+z
+%% Diberikan fungsi:
+%% latex: w=z^2+z
+% %image% TugasAplikom3Syaluna25030630012-087.png
+% // latex: w=z^2+z
+%% Dengan titik z pada lingkaran satuan:
+%% latex: z=e^{it},\quad 0\leq t\leq 2\pi
+% %image% TugasAplikom3Syaluna25030630012-088.png
+% // latex: z=e^{it},\quad 0\leq t\leq 2\pi
+>x:=linspace(0,2*pi,1000);
+>z:=exp(I*x);
+>plot2d(z+z^2,r=2):
+ %image% TugasAplikom3Syaluna25030630012-089.png
+% Hasil:
+%% Grafik menampilkan hasil transformasi lingkaran satuan oleh fungsi
+% kompleks w=z^2+z.
+% 
+% Penjelasan:
+%% I digunakan sebagai satuan imajiner dalam EMT. Perintah exp(I*x)
+% menghasilkan titik-titik pada lingkaran satuan. Selanjutnya, setiap
+% titik dipetakan melalui fungsi z+z^2 dan hasilnya digambarkan pada
+% bidang kompleks.
+% 
+% Contoh 2 Fungsi Eksponensial Kompleks
+%% Sekumpulan bilangan kompleks dibentuk dari nilai real x dan y:
+%% latex: z=x+iy
+% %image% TugasAplikom3Syaluna25030630012-090.png
+% // latex: z=x+iy
+%% Kemudian setiap bilangan kompleks dipetakan menggunakan fungsi:
+%% latex: w=e^z
+% %image% TugasAplikom3Syaluna25030630012-091.png
+% // latex: w=e^z
+>x:=-1:0.01:1;
+>y:=x';
+>z:=x+1i*y;
+>plot2d(exp(z),r=3):
+ %image% TugasAplikom3Syaluna25030630012-092.png
+% Hasil:
+%% Grafik memperlihatkan hasil fungsi eksponensial kompleks untuk
+% sekumpulan bilangan kompleks.
+% 
+% Penjelasan:
+%% Variabel x dan y digunakan untuk membentuk bilangan kompleks z=x+iy.
+% Perintah exp(z) menghitung fungsi eksponensial untuk setiap nilai z.
+% Hasilnya kemudian divisualisasikan menggunakan plot2d.
+% 
+% latex: \textbf{BAB IV}
+% %image% TugasAplikom3Syaluna25030630012-093.png
+% // latex: \textbf{BAB IV}
+%% latex: \textbf{DAERAH YANG DIBATASI KURVA DAN SEGI BANYAK}
+% %image% TugasAplikom3Syaluna25030630012-094.png
+% // latex: \textbf{DAERAH YANG DIBATASI KURVA DAN SEGI BANYAK}
+% 
+% Pada bab ini dibahas cara menggambarkan daerah yang dibatasi oleh
+% beberapa kurva serta cara membentuk segi banyak berdasarkan koordinat
+% titik-titik sudutnya.
+% 
+% latex: \textbf{4.1 Daerah yang Dibatasi Beberapa Kurva}
+% %image% TugasAplikom3Syaluna25030630012-095.png
+% // latex: \textbf{4.1 Daerah yang Dibatasi Beberapa Kurva}
+% 
+% Daerah pada bidang koordinat dapat dibatasi oleh dua atau lebih kurva.
+% EMT dapat menggambarkan kurva-kurva tersebut dan mengisi daerah yang
+% dibatasi oleh lintasannya.
+% 
+% Contoh 1 Grafik Sinus dan Cosinus
+%% Diberikan fungsi:
+%% latex: y=\sin x
+% %image% TugasAplikom3Syaluna25030630012-096.png
+% // latex: y=\sin x
+%% latex: y=\cos x
+% %image% TugasAplikom3Syaluna25030630012-097.png
+% // latex: y=\cos x
+%% Kedua grafik ditampilkan pada interval 0 sampai 2p.
+>aspect(16/9);
+>plot2d("sin(x)",0,2*pi);
+>plot2d("cos(x)",>add):
+ %image% TugasAplikom3Syaluna25030630012-098.png
+% Hasil:
+%% Grafik sinus dan cosinus ditampilkan pada bidang koordinat yang sama.
+% 
+% Penjelasan:
+%% Perintah aspect mengatur perbandingan tampilan bidang grafik. Opsi
+% >add menambahkan grafik cosinus pada grafik sinus yang telah dibuat.
+% 
+% Contoh 2 Mengisi Daerah di antara Dua Kurva
+%% Daerah yang diamati dibatasi oleh:
+%% latex: y=\sin x
+% %image% TugasAplikom3Syaluna25030630012-099.png
+% // latex: y=\sin x
+%% latex: y=\cos x
+% %image% TugasAplikom3Syaluna25030630012-100.png
+% // latex: y=\cos x
+%% pada interval:
+%% latex: \frac{\pi}{4}\leq x\leq\frac{5\pi}{4}
+% %image% TugasAplikom3Syaluna25030630012-101.png
+% // latex: \frac{\pi}{4}\leq x\leq\frac{5\pi}{4}
+>t:=linspace(pi/4,5*pi/4,1000);
+>plot2d(t|fliplr(t),sin(t)|fliplr(cos(t)),>filled,>add,style="/"):
+ %image% TugasAplikom3Syaluna25030630012-102.png
+% Hasil:
+%% Daerah di antara kedua kurva pada interval yang ditentukan ditampilkan
+% sebagai daerah terisi.
+% 
+% Penjelasan:
+%% Variabel t berisi nilai dari p/4 sampai 5p/4. Ekspresi t|fliplr(t)
+% membentuk lintasan tertutup dengan menggabungkan urutan titik dan
+% urutan terbaliknya. Ekspresi sin(t)|fliplr(cos(t)) membentuk koordinat
+% vertikal batas daerah. Opsi >filled digunakan untuk mengisi bagian
+% dalam lintasan tersebut.
+% 
+% latex: \textbf{4.2 Segi Banyak}
+% %image% TugasAplikom3Syaluna25030630012-103.png
+% // latex: \textbf{4.2 Segi Banyak}
+% 
+% Segi banyak dapat digambarkan dengan memberikan daftar koordinat
+% titik-titik sudutnya. Koordinat x dan y disimpan dalam dua vektor yang
+% bersesuaian. Agar bentuk tertutup, titik pertama dituliskan kembali
+% pada akhir daftar.
+% 
+% Contoh 1 Segitiga
+%% Diberikan titik-titik sudut:
+%% latex: (0,0),\quad (4,0),\quad (2,3)
+% %image% TugasAplikom3Syaluna25030630012-104.png
+% // latex: (0,0),\quad (4,0),\quad (2,3)
+>x:=[0,4,2,0];
+>y:=[0,0,3,0];
+>plot2d(x,y,a=-1,b=5,c=-1,d=4,grid=3,thickness=2):
+ %image% TugasAplikom3Syaluna25030630012-105.png
+% Hasil:
+%% Grafik membentuk segitiga dengan titik-titik sudut (0,0), (4,0), dan
+% (2,3).
+% 
+% Penjelasan:
+%% Vektor x menyimpan koordinat horizontal, sedangkan vektor y menyimpan
+% koordinat vertikal. Titik awal (0,0) diulangi pada akhir daftar agar
+% sisi terakhir kembali ke titik awal dan membentuk segitiga tertutup.
+% 
+% Contoh 2 Segi Empat
+%% Diberikan titik-titik sudut:
+%% latex: (0,0),\quad (5,0),\quad (5,3),\quad (1,4)
+% %image% TugasAplikom3Syaluna25030630012-106.png
+% // latex: (0,0),\quad (5,0),\quad (5,3),\quad (1,4)
+>x:=[0,5,5,1,0];
+>y:=[0,0,3,4,0];
+>plot2d(x,y,a=-1,b=6,c=-1,d=5,grid=3,thickness=3):
+ %image% TugasAplikom3Syaluna25030630012-107.png
+% Hasil:
+%% Grafik membentuk segi empat berdasarkan koordinat titik-titik sudut
+% yang diberikan.
+% 
+% Penjelasan:
+%% Koordinat titik-titik sudut dihubungkan sesuai urutan dalam vektor.
+% Titik awal diulangi pada akhir daftar untuk menutup bentuk. Opsi
+% thickness=3 digunakan untuk mempertebal garis batas segi empat.
+% 
+% latex: \textbf{BAB V}
+% %image% TugasAplikom3Syaluna25030630012-108.png
+% // latex: \textbf{BAB V}
+%% latex: \textbf{MENGGAMBAR GRAFIK TIGA DIMENSI (3D)}
+% %image% TugasAplikom3Syaluna25030630012-109.png
+% // latex: \textbf{MENGGAMBAR GRAFIK TIGA DIMENSI (3D)}
+% 
+% Grafik tiga dimensi digunakan untuk memvisualisasikan objek matematika
+% yang melibatkan tiga koordinat, yaitu x, y, dan z. Dalam Euler Math
+% Toolbox (EMT), perintah plot3d digunakan untuk menggambarkan
+% permukaan, kurva, dan objek tiga dimensi lainnya.
+% 
+% Pada bab ini, pembahasan dimulai dari permukaan fungsi dua variabel,
+% dilanjutkan dengan permukaan berbentuk khusus dan kurva parametrik
+% tiga dimensi.
+% 
+% latex: \textbf{5.1 Menggambar Permukaan Fungsi Dua Variabel}
+% %image% TugasAplikom3Syaluna25030630012-110.png
+% // latex: \textbf{5.1 Menggambar Permukaan Fungsi Dua Variabel}
+% 
+% Grafik fungsi dua variabel dapat dinyatakan dalam bentuk:
+%% latex: z=f(x,y)
+% %image% TugasAplikom3Syaluna25030630012-111.png
+% // latex: z=f(x,y)
+% 
+% Nilai z ditentukan oleh pasangan nilai x dan y. Berbeda dengan grafik
+% 2D yang menggunakan dua koordinat, grafik ini menggunakan tiga
+% koordinat sehingga membentuk suatu permukaan dalam ruang.
+% 
+% Contoh 1 Permukaan Bidang Datar
+%% Gambarkan grafik fungsi:
+%% latex: z=x+y
+% %image% TugasAplikom3Syaluna25030630012-112.png
+% // latex: z=x+y
+%% pada daerah:
+%% latex: -2\leq x\leq 2,\quad -2\leq y\leq 2
+% %image% TugasAplikom3Syaluna25030630012-113.png
+% // latex: -2\leq x\leq 2,\quad -2\leq y\leq 2
+>plot3d("x+y",a=-2,b=2,c=-2,d=2):
+ %image% TugasAplikom3Syaluna25030630012-114.png
+% Hasil:
+%% Grafik membentuk permukaan bidang datar dalam ruang tiga dimensi.
+% 
+% Penjelasan:
+%% Fungsi z=x+y menghasilkan nilai z berdasarkan penjumlahan x dan y.
+% Parameter a dan b menentukan batas x, sedangkan c dan d menentukan
+% batas y.
+% 
+% Contoh 2 Permukaan Paraboloid
+%% Gambarkan grafik fungsi:
+%% latex: z=x^2+y^2
+% %image% TugasAplikom3Syaluna25030630012-115.png
+% // latex: z=x^2+y^2
+%% pada daerah:
+%% latex: -2\leq x\leq 2,\quad -2\leq y\leq 2
+% %image% TugasAplikom3Syaluna25030630012-116.png
+% // latex: -2\leq x\leq 2,\quad -2\leq y\leq 2
+>plot3d("x^2+y^2",a=-2,b=2,c=-2,d=2):
+ %image% TugasAplikom3Syaluna25030630012-117.png
+% Hasil:
+%% Grafik membentuk permukaan paraboloid yang terbuka ke atas.
+% 
+% Penjelasan:
+%% Karena x^2 dan y^2 selalu bernilai tidak negatif, maka z=x^2+y^2 juga
+% tidak negatif. Nilai minimum z=0 terjadi saat x=0 dan y=0, sehingga
+% titik terendah permukaan berada di (0,0,0).
+% 
+% Contoh 3 Permukaan Pelana
+%% Gambarkan grafik fungsi:
+%% latex: z=x^2-y^2
+% %image% TugasAplikom3Syaluna25030630012-118.png
+% // latex: z=x^2-y^2
+%% pada daerah:
+%% latex: -2\leq x\leq 2,\quad -2\leq y\leq 2
+% %image% TugasAplikom3Syaluna25030630012-119.png
+% // latex: -2\leq x\leq 2,\quad -2\leq y\leq 2
+>plot3d("x^2-y^2",a=-2,b=2,c=-2,d=2):
+ %image% TugasAplikom3Syaluna25030630012-120.png
+% Hasil:
+%% Grafik membentuk permukaan pelana yang dikenal sebagai paraboloid
+% hiperbolik.
+% 
+% Penjelasan:
+%% Ketika y=0, persamaan menjadi z=x^2 sehingga penampangnya berbentuk
+% parabola yang terbuka ke atas. Sebaliknya, ketika x=0, persamaan
+% menjadi z=-y^2 sehingga penampangnya berbentuk parabola yang terbuka
+% ke bawah. Perbedaan arah tersebut menghasilkan bentuk menyerupai
+% pelana.
+% 
+% latex: \textbf{5.2 Menggambar Permukaan Parametrik Tiga Dimensi}
+% %image% TugasAplikom3Syaluna25030630012-121.png
+% // latex: \textbf{5.2 Menggambar Permukaan Parametrik Tiga Dimensi}
+% 
+% Permukaan parametrik tiga dimensi dinyatakan menggunakan dua
+% parameter, misalnya x dan y, untuk menentukan tiga koordinat:
+%% latex: X=X(x,y),\quad Y=Y(x,y),\quad Z=Z(x,y)
+% %image% TugasAplikom3Syaluna25030630012-122.png
+% // latex: X=X(x,y),\quad Y=Y(x,y),\quad Z=Z(x,y)
+% 
+% Dengan cara ini, suatu permukaan dapat dibentuk dari tiga fungsi
+% koordinat yang bergantung pada parameter yang sama.
+% 
+% Contoh 1 Permukaan Bola
+%% Permukaan bola berjari-jari 1 dapat dinyatakan secara parametrik
+% sebagai:
+%% latex: X=\cos x\cos y
+% %image% TugasAplikom3Syaluna25030630012-123.png
+% // latex: X=\cos x\cos y
+%% latex: Y=\sin x\cos y
+% %image% TugasAplikom3Syaluna25030630012-124.png
+% // latex: Y=\sin x\cos y
+%% latex: Z=\sin y
+% %image% TugasAplikom3Syaluna25030630012-125.png
+% // latex: Z=\sin y
+%% dengan batas parameter:
+%% latex: 0\leq x\leq 2\pi
+% %image% TugasAplikom3Syaluna25030630012-126.png
+% // latex: 0\leq x\leq 2\pi
+%% latex: -\frac{\pi}{2}\leq y\leq\frac{\pi}{2}
+% %image% TugasAplikom3Syaluna25030630012-127.png
+% // latex: -\frac{\pi}{2}\leq y\leq\frac{\pi}{2}
+>plot3d("cos(x)*cos(y)","sin(x)*cos(y)","sin(y)",a=0,b=2*pi,c=-pi/2,d=pi/2,>hue,color=blue,light=[1,0,1],<frame,n=90,grid=[18,36],wirecolor=darkgray,zoom=4.5):
+ %image% TugasAplikom3Syaluna25030630012-128.png
+% Hasil:
+%% Grafik membentuk permukaan bola tiga dimensi.
+% 
+% Penjelasan:
+%% Tiga ekspresi yang diberikan berturut-turut menentukan koordinat X, Y,
+% dan Z. Parameter x dan y digunakan untuk menjangkau permukaan bola.
+% Opsi warna dan pencahayaan membantu memperjelas bentuk permukaan,
+% sedangkan zoom mengatur ukuran objek pada tampilan.
+% 
+% Contoh ini menggunakan bentuk permukaan parametrik yang terdapat dalam
+% dokumentasi EMT.
+% 
+% latex: \textbf{5.3 Menggambar Kurva Parametrik Tiga Dimensi}
+% %image% TugasAplikom3Syaluna25030630012-129.png
+% // latex: \textbf{5.3 Menggambar Kurva Parametrik Tiga Dimensi}
+% 
+% Kurva parametrik tiga dimensi menggunakan satu parameter untuk
+% menentukan tiga koordinat:
+%% latex: x=x(t),\quad y=y(t),\quad z=z(t)
+% %image% TugasAplikom3Syaluna25030630012-130.png
+% // latex: x=x(t),\quad y=y(t),\quad z=z(t)
+% 
+% Salah satu contoh kurva parametrik tiga dimensi adalah heliks, yaitu
+% kurva yang melingkar sekaligus bergerak sepanjang arah vertikal.
+% 
+% Contoh 1 Kurva Heliks
+%% Diberikan persamaan parametrik:
+%% latex: x=\sin t
+% %image% TugasAplikom3Syaluna25030630012-131.png
+% // latex: x=\sin t
+%% latex: y=\cos t
+% %image% TugasAplikom3Syaluna25030630012-132.png
+% // latex: y=\cos t
+%% latex: z=\frac{t}{2\pi}
+% %image% TugasAplikom3Syaluna25030630012-133.png
+% // latex: z=\frac{t}{2\pi}
+%% dengan:
+%% latex: 0\leq t\leq 10\pi
+% %image% TugasAplikom3Syaluna25030630012-134.png
+% // latex: 0\leq t\leq 10\pi
+>plot3d("sin(x)","cos(x)","x/(2*pi)",>lines,xmin=0,xmax=10*pi,n=100,>user):
+ %image% TugasAplikom3Syaluna25030630012-135.png
+% Hasil:
+%% Grafik membentuk kurva heliks yang melingkar sambil bergerak naik
+% sepanjang sumbu vertikal.
+% 
+% Penjelasan:
+%% Koordinat sin(t) dan cos(t) menghasilkan gerakan melingkar pada bidang
+% horizontal, sedangkan koordinat t/(2p) membuat kurva bergerak naik
+% seiring bertambahnya parameter. Opsi >lines digunakan untuk
+% menampilkan kurva sebagai garis, sedangkan >user mengaktifkan tampilan
+% interaktif.
+% 
+% Dalam perintah EMT, variabel x pada ketiga ekspresi berperan sebagai
+% parameter kurva, bukan sebagai koordinat x pada fungsi z=f(x,y).
+% 
+% latex: \textbf{5.4 Mengatur Tampilan Grafik Tiga Dimensi}
+% %image% TugasAplikom3Syaluna25030630012-136.png
+% // latex: \textbf{5.4 Mengatur Tampilan Grafik Tiga Dimensi}
+% 
+% Tampilan grafik tiga dimensi dapat diatur agar bentuk permukaan atau
+% kurva terlihat lebih jelas. Beberapa parameter yang dapat digunakan
+% antara lain:
+% 
+% 1. a, b, c, dan d untuk menentukan batas parameter atau daerah yang
+% digambar.
+%% 2. n untuk mengatur jumlah pembagian atau sampel grafik.
+%% 3. zoom untuk mengatur ukuran objek pada tampilan.
+%% 4. color untuk menentukan warna objek.
+%% 5. >user untuk mengaktifkan tampilan interaktif pada grafik yang
+% mendukungnya.
+% 
+% Contoh Mengubah Tampilan Permukaan Paraboloid
+%% Gambarkan kembali permukaan:
+%% latex: z=x^2+y^2
+% %image% TugasAplikom3Syaluna25030630012-137.png
+% // latex: z=x^2+y^2
+%% dengan warna biru dan pengaturan ukuran tampilan.
+>plot3d("x^2+y^2",a=-2,b=2,c=-2,d=2,color=green,zoom=2):
+ %image% TugasAplikom3Syaluna25030630012-138.png
+% Hasil:
+%% Permukaan paraboloid ditampilkan dengan warna hijau dan ukuran
+% tampilan yang diatur menggunakan parameter zoom.
+% 
+% Penjelasan:
+%% Perintah plot3d tetap menggunakan fungsi yang sama. Perbedaannya
+% terletak pada penambahan parameter color dan zoom untuk mengatur
+% tampilan grafik.
+% 
+% latex: \textbf{KESIMPULAN}
+% %image% TugasAplikom3Syaluna25030630012-139.png
+% // latex: \textbf{KESIMPULAN}
+% 
+% Euler Math Toolbox (EMT) dapat digunakan untuk menggambar grafik dua
+% dimensi dan tiga dimensi. Pada grafik 2D, perintah plot2d digunakan
+% untuk menggambarkan fungsi satu variabel, beberapa kurva, kurva
+% parametrik, kurva implisit, serta daerah yang dibatasi kurva.
+% 
+% Pada grafik 3D, perintah plot3d dapat digunakan untuk menggambarkan
+% permukaan fungsi dua variabel, permukaan parametrik, dan kurva
+% parametrik tiga dimensi. Pengaturan batas, warna, pencahayaan, ukuran,
+% serta mode interaktif membantu pengguna mengamati bentuk grafik dengan
+% lebih jelas.
+% 
+% Melalui penggunaan EMT, konsep matematika dapat divisualisasikan
+% sehingga bentuk dan karakteristik fungsi maupun kurva lebih mudah
+% dipahami.
+>

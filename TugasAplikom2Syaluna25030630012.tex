@@ -1,0 +1,3398 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+\graphicspath{{../}}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+TUGAS APLIKASI KOMPUTER
+
+MENYELESAIKAN MASALAH-MASALAH ALJABAR DENGAN EULER MATH TOOLBOX (EMT)
+
+Nama          : Syaluna Alga Saputri\\
+NIM           : 25030630012\\
+Program Studi : Matematika\\
+Kelas         : E\\
+Mata Kuliah   : Aplikasi Komputer\\
+Pekan         : 3–4
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{Pendahuluan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Euler Math Toolbox (EMT) merupakan perangkat lunak yang dapat
+digunakan untuk melakukan berbagai perhitungan matematika secara
+numerik maupun simbolik. Dalam kegiatan pembelajaran ini, EMT
+digunakan untuk membantu menyelesaikan berbagai permasalahan yang
+berkaitan dengan materi Aljabar.
+
+Melalui EMT, operasi aljabar dapat dilakukan secara lebih sistematis,
+mulai dari menyederhanakan dan menjabarkan bentuk aljabar, melakukan
+berbagai operasi dan fungsi matematika, menggunakan bilangan kompleks,
+mendefinisikan fungsi sendiri, menyelesaikan persamaan dan
+pertidaksamaan, hingga melakukan manipulasi terhadap matriks dan
+vektor.
+
+Penggunaan EMT juga memungkinkan hasil perhitungan ditampilkan secara
+numerik maupun eksak atau simbolik. Dengan demikian, EMT tidak hanya
+digunakan untuk memperoleh hasil akhir, tetapi juga dapat membantu
+memahami proses dan bentuk hasil dari suatu permasalahan matematika.
+
+Pada notebook ini, materi dan contoh dari notebook EMT yang diberikan
+diterjemahkan ke dalam bahasa Indonesia, kemudian dilengkapi dengan
+penjelasan dan latihan soal Aljabar. Setiap penyelesaian disertai
+perintah EMT serta penjelasan terhadap hasil yang diperoleh.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{Tujuan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Setelah mempelajari dan mengerjakan notebook ini, mahasiswa diharapkan
+mampu:
+
+1. Melakukan operasi pada bentuk-bentuk aljabar menggunakan EMT.\\
+2. Melakukan berbagai perhitungan numerik dan fungsi matematika
+menggunakan EMT.\\
+3. Menggunakan EMT untuk melakukan perhitungan secara simbolik.\\
+4. Membuat dan menggunakan fungsi sendiri pada EMT.\\
+5. Menyelesaikan persamaan dan sistem persamaan menggunakan EMT.\\
+6. Menyelesaikan pertidaksamaan menggunakan EMT.\\
+7. Melakukan manipulasi dan perhitungan menggunakan matriks dan
+vektor.\\
+8. Menggunakan EMT untuk membantu menyelesaikan permasalahan
+matematika dan permasalahan dalam kehidupan sehari-hari.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 1. OPERASI BENTUK-BENTUK ALJABAR}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{1.1 Menyederhanakan Bentuk Aljabar}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Menyederhanakan bentuk aljabar dilakukan dengan menggunakan
+sifat-sifat operasi aljabar dan aturan pangkat sehingga diperoleh
+bentuk yang lebih sederhana dan ekuivalen.
+
+Dalam EMT, perhitungan aljabar dapat dilakukan menggunakan operasi
+dasar seperti penjumlahan, pengurangan, perkalian, pembagian, dan
+perpangkatan. Untuk perhitungan simbolik, EMT dapat menggunakan
+kemampuan aljabar simbolik sehingga variabel tetap dipertahankan
+sebagai simbol.
+
+Sebagai contoh, bentuk
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+6x^{-3}y^5 \times (-7x^2y^{-9})
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dapat disederhanakan dengan mengalikan koefisien dan menggunakan sifat
+perpangkatan.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^a x^b=x^{a+b}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+6x^{-3}y^5 \times (-7x^2y^{-9})
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&6*x^(-3)*y^5*(-7*x^2*y^(-9))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-\frac{42}{x\,y^4}
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+-\frac{42}{xy^4}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil penyederhanaan adalah
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+-\frac{42}{xy^4}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hal ini diperoleh karena koefisiennya menghasilkan
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+6(-7)=-42
+\]
+\end{eulerformula}
+\begin{eulercomment}
+sedangkan pangkat masing-masing variabel dijumlahkan:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^{-3}x^2=x^{-1}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y^5y^{-9}=y^{-4}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sehingga bentuk akhirnya dapat ditulis sebagai
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+-42x^{-1}y^{-4}=-\frac{42}{xy^4}.
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{1.2 Menjabarkan Bentuk Aljabar}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Menjabarkan bentuk aljabar berarti mengubah bentuk perkalian beberapa
+faktor menjadi bentuk penjumlahan atau pengurangan suku-suku dengan
+menggunakan sifat distributif.
+
+Secara umum,
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a(b+c)=ab+ac
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk bentuk yang terdiri atas dua binomial, setiap suku pada faktor
+pertama dikalikan dengan setiap suku pada faktor kedua.
+
+EMT menyediakan fungsi expand() untuk menjabarkan bentuk aljabar
+secara simbolik.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(6x^{-3}+y^5)(-7x^2-y^{-9})
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9)))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-7\,x^2\,y^5-\frac{1}{y^4}-\frac{6}{x^3\,y^9}-\frac{42}{x}
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+-7x^2y^5-\frac{1}{y^4}-\frac{6}{x^3y^9}-\frac{42}{x}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil tersebut diperoleh dengan mengalikan setiap suku pada faktor
+pertama dengan setiap suku pada faktor kedua. Fungsi expand() secara
+otomatis melakukan proses penjabaran dan menghasilkan bentuk aljabar
+yang ekuivalen dengan bentuk awal.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 2. OPERASI DAN FUNGSI MATEMATIKA}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{2.1 Bentuk Umum Command Line}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Command line pada Euler dapat terdiri atas satu atau beberapa perintah
+EMT. Beberapa perintah dalam satu baris dapat dipisahkan menggunakan
+tanda titik koma atau koma.
+
+Tanda titik koma digunakan untuk menjalankan suatu perintah tanpa
+menampilkan hasilnya. Sementara itu, hasil dari perintah terakhir akan
+ditampilkan jika tidak diakhiri dengan tanda titik koma.
+
+Variabel dapat diberikan nilai menggunakan tanda = atau :=. Pada
+notebook ini digunakan := agar lebih jelas membedakan proses pemberian
+nilai kepada variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>r:=2;
+>h:=4;
+>pi*r^2*h/3
+\end{eulerprompt}
+\begin{euleroutput}
+  16.7551608191
+\end{euleroutput}
+\begin{eulercomment}
+Pada perintah tersebut, variabel r diberi nilai 2 dan variabel h
+diberi nilai 4. Selanjutnya EMT menghitung
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{\pi r^2h}{3}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan menghasilkan nilai numerik.
+\end{eulercomment}
+\begin{eulerprompt}
+>pi*2r*h;
+>%+2*pi*r*h
+\end{eulerprompt}
+\begin{euleroutput}
+  100.530964915
+\end{euleroutput}
+\begin{eulercomment}
+Simbol \% digunakan untuk merujuk pada hasil perhitungan sebelumnya.
+Oleh karena itu, hasil pertama pada baris tersebut dapat digunakan
+kembali dalam perhitungan berikutnya.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{2.3 Urutan Eksekusi Perintah}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Perintah pada EMT dijalankan sesuai dengan urutan ketika perintah
+tersebut dieksekusi. Nilai suatu variabel dapat berubah setelah
+diberikan nilai baru.
+
+Sebagai contoh, mula-mula x diberi nilai 1. Kemudian nilai x dihitung
+kembali menggunakan fungsi cos().
+\end{eulercomment}
+\begin{eulerprompt}
+>x:=1;
+>x:=cos(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.540302305868
+\end{euleroutput}
+\begin{eulercomment}
+Pada perintah pertama, nilai x adalah 1. Setelah dilakukan perhitungan
+cos(x), nilai x berubah menjadi nilai cosinus dari nilai sebelumnya.
+Ketika perintah berikutnya dijalankan, nilai baru tersebut kembali
+digunakan sebagai masukan fungsi cos().
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 3. OPERASI DAN FUNGSI MATEMATIKA LANJUTAN}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{3.1 Operasi Dasar}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+EMT menyediakan berbagai operator matematika yang dapat digunakan
+untuk melakukan perhitungan numerik maupun simbolik.
+
+Beberapa operator dasar yang digunakan antara lain:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
++ \quad \text{untuk penjumlahan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+- \quad \text{untuk pengurangan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+* \quad \text{untuk perkalian}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+/ \quad \text{untuk pembagian}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^n \quad \text{untuk perpangkatan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Operator tersebut dapat digunakan bersama dengan fungsi matematika.
+Penggunaan tanda kurung sangat penting untuk memastikan urutan operasi
+sesuai dengan yang diinginkan.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\left(\cos\frac{\pi}{4}+1\right)^3\left(\sin\frac{\pi}{4}+1\right)^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>(cos(pi/4)+1)^3*(sin(pi/4)+1)^2
+\end{eulerprompt}
+\begin{euleroutput}
+  14.4978445072
+\end{euleroutput}
+\begin{eulercomment}
+Perintah tersebut menghitung nilai dari suatu ekspresi yang terdiri
+atas fungsi trigonometri, penjumlahan, perpangkatan, dan perkalian.
+
+EMT mengikuti urutan operasi matematika. Tanda kurung digunakan agar
+bagian-bagian tertentu dari ekspresi dihitung terlebih dahulu.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{3.2 Fungsi Matematika}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+EMT menyediakan berbagai fungsi matematika yang dapat digunakan secara
+langsung. Beberapa fungsi yang umum digunakan antara lain fungsi
+trigonometri, logaritma, eksponensial, akar, pembulatan, nilai mutlak,
+serta fungsi bilangan kompleks.
+
+Beberapa fungsi tersebut adalah:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sin,\cos,\tan,\arctan,\arcsin,\arccos
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\log,\exp,\log10,\sqrt{}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\lfloor x\rfloor,\quad \lceil x\rceil,\quad |x|
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk fungsi trigonometri, EMT dapat menggunakan sudut dalam radian
+maupun derajat.
+\end{eulercomment}
+\begin{eulerprompt}
+>$sqrt(sin(10°)/cos(20°))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{\sqrt{\sin \left(\frac{\pi}{18}\right)}}{\sqrt{\cos \left(
+ \frac{\pi}{9}\right)}}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Perintah tersebut menghitung nilai akar kuadrat dari perbandingan
+antara sinus 10 derajat dan cosinus 20 derajat.
+
+Hasil numeriknya adalah sekitar
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+0.429875017772
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{Contoh}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hitung nilai
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+e^2\left(\frac{1}{3+4\log(0.6)}+\frac{1}{7}\right)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>E^2*(1/(3+4*log(0.6))+1/7)
+\end{eulerprompt}
+\begin{euleroutput}
+  8.77908249441
+\end{euleroutput}
+\begin{eulercomment}
+Dalam EMT, konstanta Euler ditulis sebagai E. Operasi pembagian
+dituliskan menggunakan tanda / dan ekspresi yang harus dihitung
+terlebih dahulu diberi tanda kurung.
+
+Hasil perhitungan numeriknya adalah sekitar
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+8.77908249441
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{3.4 Perhitungan Pecahan Secara Eksak}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Selain menghasilkan pendekatan desimal, EMT juga dapat digunakan untuk
+memperoleh hasil pecahan secara eksak.
+
+Sebagai contoh,
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{1}{3}+\frac{1}{7}=\frac{10}{21}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>1/3+1/7
+\end{eulerprompt}
+\begin{euleroutput}
+  0.47619047619
+\end{euleroutput}
+\begin{eulerprompt}
+>fraction %
+\end{eulerprompt}
+\begin{euleroutput}
+  10/21
+\end{euleroutput}
+\begin{eulercomment}
+Perintah fraction digunakan untuk menampilkan hasil dalam bentuk
+pecahan. Dengan demikian, hasil perhitungan tidak hanya ditampilkan
+sebagai pendekatan desimal, tetapi juga dapat dituliskan dalam bentuk
+eksak.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{3.5 Format Hasil Perhitungan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Secara default, EMT menampilkan bilangan desimal dengan sejumlah digit
+tertentu. Format keluaran dapat diubah sesuai kebutuhan.
+
+Perintah defformat digunakan untuk mengembalikan format ke bentuk
+standar. Sementara itu, longestformat dapat digunakan untuk
+menampilkan lebih banyak digit dari suatu bilangan.
+\end{eulercomment}
+\begin{eulerprompt}
+>defformat;
+>pi
+\end{eulerprompt}
+\begin{euleroutput}
+  3.14159265359
+\end{euleroutput}
+\begin{eulerprompt}
+>longestformat;
+>pi
+\end{eulerprompt}
+\begin{euleroutput}
+  3.141592653589793
+\end{euleroutput}
+\begin{eulercomment}
+Perbedaan kedua perintah tersebut terletak pada jumlah digit yang
+ditampilkan. Nilai yang disimpan secara internal memiliki ketelitian
+yang lebih tinggi daripada jumlah digit yang biasanya ditampilkan pada
+layar.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 4. BILANGAN KOMPLEKS}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{4.1 Bilangan Kompleks}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bilangan kompleks merupakan bilangan yang terdiri atas bagian riil dan
+bagian imajiner. Bilangan kompleks secara umum dapat ditulis dalam
+bentuk
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+z=a+bi
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan a merupakan bagian riil, b merupakan koefisien bagian imajiner,
+dan i merupakan satuan imajiner yang memenuhi
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+i=\sqrt{-1}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dalam EMT, satuan imajiner dituliskan menggunakan huruf I. Ketika
+ditampilkan pada output, EMT akan menuliskannya sebagai i.
+
+EMT menyediakan beberapa fungsi untuk melakukan operasi terhadap
+bilangan kompleks, antara lain re() untuk mengambil bagian riil, im()
+untuk mengambil bagian imajiner, conj() untuk menentukan konjugat,
+arg() untuk menentukan argumen, dan complex() untuk mengubah bilangan
+riil menjadi bilangan kompleks.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{4.2 Mendefinisikan Bilangan Kompleks}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{Contoh}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Diberikan bilangan kompleks
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+z=2+3i
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan bagian riil, bagian imajiner, konjugat, dan argumen dari z.
+\end{eulercomment}
+\begin{eulerprompt}
+>z=2+3*I
+\end{eulerprompt}
+\begin{euleroutput}
+  2+3i
+\end{euleroutput}
+\begin{eulerprompt}
+>re(z)
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+\end{euleroutput}
+\begin{eulerprompt}
+>im(z)
+\end{eulerprompt}
+\begin{euleroutput}
+  3
+\end{euleroutput}
+\begin{eulerprompt}
+>conj(z)
+\end{eulerprompt}
+\begin{euleroutput}
+  2-3i
+\end{euleroutput}
+\begin{eulerprompt}
+>arg(z)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.9827937232473291
+\end{euleroutput}
+\begin{eulerprompt}
+>deg(arg(z))
+\end{eulerprompt}
+\begin{euleroutput}
+  56.30993247402021
+\end{euleroutput}
+\begin{eulercomment}
+Hasil yang diperoleh adalah:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\operatorname{Re}(z)=2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\operatorname{Im}(z)=3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\overline{z}=2-3i
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Argumen z dalam radian adalah sekitar
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+0.982793723247
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jika dinyatakan dalam derajat, argumennya adalah sekitar
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+56.309932474^\circ
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, bilangan kompleks z=2+3i mempunyai bagian riil 2 dan bagian
+imajiner 3.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{4.3 Akar Bilangan Negatif}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Secara default, EMT menganggap hasil perhitungan sebagai bilangan
+riil. Oleh karena itu, akar kuadrat dari bilangan negatif tidak
+langsung diproses sebagai bilangan kompleks.
+
+Untuk melakukan perhitungan pada bilangan kompleks, bilangan riil
+dapat terlebih dahulu diubah menjadi bilangan kompleks menggunakan
+fungsi complex().
+\end{eulercomment}
+\begin{eulerprompt}
+>sqrt(-1)
+\end{eulerprompt}
+\begin{euleroutput}
+  Floating point error!
+  Error in sqrt
+  Error in:
+  sqrt(-1) ...
+          ^
+\end{euleroutput}
+\begin{eulercomment}
+Perintah tersebut menghasilkan kesalahan karena EMT mencoba menghitung
+akar kuadrat dalam bilangan riil.
+\end{eulercomment}
+\begin{eulerprompt}
+>sqrt(complex(-1))
+\end{eulerprompt}
+\begin{euleroutput}
+  6.123233995736766e-17+1i
+\end{euleroutput}
+\begin{eulercomment}
+Hasil perhitungan berupa 6.123233995736766e-17+1i. Bagian
+6.123233995736766e-17 sangat dekat dengan nol dan muncul akibat
+perhitungan numerik komputer. Oleh karena itu, secara matematis hasil
+tersebut setara dengan 0+1i atau i.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{4.4 Konjugat dan Argumen}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>z=2+3*I;
+>conj(z)
+\end{eulerprompt}
+\begin{euleroutput}
+  2-3i
+\end{euleroutput}
+\begin{eulerprompt}
+>arg(z)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.9827937232473291
+\end{euleroutput}
+\begin{eulerprompt}
+>deg(arg(z))
+\end{eulerprompt}
+\begin{euleroutput}
+  56.30993247402021
+\end{euleroutput}
+\begin{eulercomment}
+Konjugat suatu bilangan kompleks diperoleh dengan mengubah tanda
+bagian imajinernya. Untuk z=2+3i, diperoleh
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\overline{z}=2-3i
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Argumen merupakan sudut yang dibentuk oleh bilangan kompleks terhadap
+sumbu riil positif. EMT memberikan argumen dalam radian melalui arg(),
+sedangkan deg() dapat digunakan untuk mengubahnya menjadi derajat.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 5 MATEMATIKA SIMBOLIK}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{5.1 Matematika Simbolik}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+EMT dapat melakukan perhitungan matematika simbolik atau eksak dengan
+bantuan Maxima. Bagian simbolik digunakan ketika variabel matematika
+perlu dipertahankan sebagai simbol, bukan langsung digantikan dengan
+nilai numerik.
+
+Pada EMT, perintah yang akan diproses oleh Maxima diawali dengan tanda
+\&.
+
+Dengan menggunakan perhitungan simbolik, EMT dapat melakukan operasi
+seperti menyederhanakan ekspresi, menjabarkan bentuk aljabar,
+memfaktorkan, melakukan diferensiasi, serta menyelesaikan persamaan.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{5.2 Menyederhanakan dan Menjabarkan Ekspresi}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{Contoh}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sederhanakan dan jabarkan
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(x+1)(x-2)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&expand((x+1)*(x-2))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+x^2-x-2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil yang diperoleh adalah
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2-x-2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Fungsi expand() menjabarkan hasil perkalian dua faktor menjadi bentuk
+polinomial.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{5.3 Turunan Secara Simbolik}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{Contoh}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan turunan dari
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{x^3-1}{x+1}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&diff((x^3-1)/(x+1),x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{3\,x^2}{x+1}-\frac{x^3-1}{\left(x+1\right)^2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Perintah diff() digunakan untuk menentukan turunan suatu ekspresi
+terhadap variabel tertentu.
+
+Pada contoh tersebut, variabel yang diturunkan adalah x.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&diff((x^3-1)/(x+1),x)|ratsimp
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{2\,x^3+3\,x^2+1}{x^2+2\,x+1}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Perintah diff() digunakan untuk menentukan turunan suatu ekspresi
+terhadap variabel tertentu.
+
+Pada contoh tersebut, variabel yang diturunkan adalah x.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 6 FUNGSI BUATAN SENDIRI}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{6.1 Fungsi Buatan Sendiri}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+EMT memungkinkan pengguna membuat fungsi sendiri menggunakan perintah
+function. Fungsi dapat dibuat dalam bentuk satu baris maupun beberapa
+baris.
+
+Untuk fungsi numerik satu baris, digunakan bentuk
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\text{function } f(x):= \text{ekspresi}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Setelah didefinisikan, fungsi dapat digunakan seperti fungsi bawaan
+EMT.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{6.2 Contoh Fungsi Numerik}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{Contoh}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Definisikan fungsi
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x)=x\sqrt{x^2+1}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x):=x*sqrt(x^2+1)
+>f(2)
+\end{eulerprompt}
+\begin{euleroutput}
+  4.47213595499958
+\end{euleroutput}
+\begin{eulercomment}
+Untuk x=2 diperoleh
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(2)=2\sqrt{5}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Secara numerik, nilainya sekitar
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+4.472135955
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan demikian, fungsi yang dibuat sendiri dapat dipanggil
+menggunakan nama fungsi seperti fungsi bawaan EMT.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{6.3 Fungsi pada Vektor}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Fungsi yang dibuat menggunakan operasi yang bersifat vectorized dapat
+diterapkan langsung pada vektor.
+
+Misalnya, fungsi f(x) yang telah didefinisikan sebelumnya diterapkan
+pada nilai x dari 0 sampai 1 dengan interval 0.1.
+\end{eulercomment}
+\begin{eulerprompt}
+>f(0:0.1:1)
+\end{eulerprompt}
+\begin{euleroutput}
+  [0,  0.1004987562112089,  0.2039607805437114,  0.3132091952673166,
+  0.4308131845707604,  0.5590169943749475,  0.699714227381436,
+  0.8544588931013591,  1.024499877989256,  1.210826164236634,
+  1.414213562373095]
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi yang dibuat menggunakan operasi yang bersifat vectorized dapat
+diterapkan langsung pada vektor.
+
+Misalnya, fungsi f(x) yang telah didefinisikan sebelumnya diterapkan
+pada nilai x dari 0 sampai 1 dengan interval 0.1.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 7 PERSAMAAN DAN SISTEM PERSAMAAN}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{7.1 Persamaan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Persamaan matematika dapat diselesaikan secara simbolik menggunakan
+fungsi solve() yang tersedia melalui Maxima.
+
+Untuk menggunakan solve() dalam bentuk simbolik, perintah diawali
+dengan tanda \&.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{7.2 Persamaan Kuadrat}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{Contoh}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan penyelesaian persamaan
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2-x+1=0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>sol &=solve(x^2-x+1,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       1 - sqrt(3) I      sqrt(3) I + 1
+                  [x = -------------, x = -------------]
+                             2                  2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Persamaan tersebut memiliki dua penyelesaian kompleks. EMT menyimpan
+hasil penyelesaian dalam variabel sol.
+
+Hasilnya dapat dituliskan sebagai
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=\frac{1-\sqrt{3}i}{2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=\frac{1+\sqrt{3}i}{2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{Contoh}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan penyelesaian persamaan
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2+2x=4
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>sol &= solve(x^2+2*x=4,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                   [x = - sqrt(5) - 1, x = sqrt(5) - 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+sol()\\
+Perintah solve() menghasilkan solusi secara simbolik, sedangkan sol()
+dapat digunakan untuk memperoleh nilai numeriknya.
+
+Penyelesaian numeriknya adalah sekitar
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=-3.23607
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=1.23607
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{7.2 Sistem Persamaan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sistem persamaan dapat diselesaikan dengan memasukkan beberapa
+persamaan ke dalam sebuah vektor. Variabel yang akan dicari juga
+diberikan dalam bentuk vektor.
+
+Sebagai contoh, diberikan sistem
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x+y=3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2+y^2=5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sistem tersebut dapat diselesaikan secara simbolik menggunakan
+solve().
+\end{eulercomment}
+\begin{euleroutput}
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>sol &= solve([x+y=3,x^2+y^2=5],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                     [[x = 2, y = 1], [x = 1, y = 2]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Hasil solve() berupa daftar pasangan nilai x dan y yang memenuhi kedua
+persamaan secara bersamaan.
+
+Penggunaan vektor persamaan memungkinkan beberapa persamaan
+diselesaikan dalam satu perintah.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{Contoh sistem persamaan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan penyelesaian sistem
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a+b=4
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a-2b=3
+\]
+\end{eulerformula}
+\begin{euleroutput}
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$&solve([a+b=4,a-2*b=3],[a,b])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ a=\frac{11}{3} , b=\frac{1}{3} \right]  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Diperoleh
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a=\frac{11}{3}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+b=\frac{1}{3}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, pasangan nilai tersebut merupakan penyelesaian sistem persamaan.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 8 PERTIDAKSAMAAN DAN SISTEM PERTIDAKSAMAAN}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{8.1 Pertidaksamaan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk menyelesaikan pertidaksamaan secara eksak, EMT menggunakan
+bantuan Maxima. Pada notebook sumber digunakan fungsi fourier\_elim()
+yang harus dimuat terlebih dahulu.
+
+Fungsi tersebut dapat digunakan untuk menentukan himpunan penyelesaian
+pertidaksamaan maupun sistem pertidaksamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>&load(fourier_elim)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+         C:/Program Files/Euler x64/maxima/share/maxima/5.35.1/share/fo\(\backslash\)
+  urier_elim/fourier_elim.lisp
+  
+\end{euleroutput}
+\begin{eulerformula}
+\[
+\textbf{Contoh}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan himpunan penyelesaian
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2-1>0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([x^2-1>0],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ 1<x \right] \lor \left[ x<-1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasilnya adalah
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x>1 \quad \text{atau} \quad x<-1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan demikian, himpunan penyelesaiannya dapat ditulis sebagai
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(-\infty,-1)\cup(1,\infty)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{Contoh}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan himpunan penyelesaian
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2-1<0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([x^2-1<0],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ -1<x , x<1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Diperoleh
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+-1<x<1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, himpunan penyelesaiannya adalah
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(-1,1)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{8.2 sistem pertidaksamaan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan penyelesaian sistem
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y-x<5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x-y<7
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+10<y
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([y-x<5,x-y<7,10<y],[x,y])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ y-5<x , x<y+7 , 10<y \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil yang diperoleh merupakan kondisi yang harus dipenuhi oleh x dan
+y secara bersamaan. Dari hasil tersebut dapat diketahui batas nilai x
+berdasarkan nilai y serta syarat bahwa y harus lebih besar dari 10.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 9 MATRIKS DAN VEKTOR}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{9.1 Vektor}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Vektor pada EMT dituliskan menggunakan tanda kurung siku.
+Elemen-elemen dalam satu baris dipisahkan dengan koma.
+
+Sebagai contoh, vektor
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+v=[4,5,6,3,2,1]
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>v=[4,5,6,3,2,1]
+\end{eulerprompt}
+\begin{euleroutput}
+  [4,  5,  6,  3,  2,  1]
+\end{euleroutput}
+\begin{eulercomment}
+Vektor tersebut terdiri atas enam elemen yang tersusun dalam satu
+baris.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{9.2 Matriks}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Matriks juga dituliskan menggunakan tanda kurung siku. Elemen dalam
+satu baris dipisahkan dengan koma, sedangkan baris yang berbeda
+dipisahkan dengan titik koma.
+
+Sebagai contoh,
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+A=\begin{pmatrix}1&2\\3&4\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>A=[1,2;3,4]
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2 
+              3             4 
+\end{euleroutput}
+\begin{eulercomment}
+Matriks A memiliki dua baris dan dua kolom.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{9.3 Transpose}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Transpose suatu matriks atau vektor diperoleh dengan menukar baris
+menjadi kolom dan kolom menjadi baris.
+\end{eulercomment}
+\begin{eulerprompt}
+>b=[3;4]
+\end{eulerprompt}
+\begin{euleroutput}
+              3 
+              4 
+\end{euleroutput}
+\begin{eulerprompt}
+>b'
+\end{eulerprompt}
+\begin{euleroutput}
+  [3,  4]
+\end{euleroutput}
+\begin{eulercomment}
+Vektor kolom
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+b=\begin{pmatrix}3\\4\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+setelah ditransposisikan menjadi vektor baris
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+b^T=[3,4]
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{9.4 Invers Matriks}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk matriks persegi yang memiliki invers, EMT menyediakan fungsi
+inv() untuk menentukan matriks invers.
+\end{eulercomment}
+\begin{eulerprompt}
+>inv(A)
+\end{eulerprompt}
+\begin{euleroutput}
+             -2             1 
+            1.5          -0.5 
+\end{euleroutput}
+\begin{eulercomment}
+Untuk
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+A=\begin{pmatrix}1&2\\3&4\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+diperoleh
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+A^{-1}=\begin{pmatrix}-2&1\\\frac{3}{2}&-\frac{1}{2}\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{9.5 Perkalian Matriks}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pada EMT, perkalian matriks menggunakan operator titik. Operator
+tersebut membedakan perkalian matriks dari perkalian
+elemen-per-elemen.
+\end{eulercomment}
+\begin{eulerprompt}
+>b=[3;4]
+\end{eulerprompt}
+\begin{euleroutput}
+              3 
+              4 
+\end{euleroutput}
+\begin{eulerprompt}
+>A.b
+\end{eulerprompt}
+\begin{euleroutput}
+             11 
+             25 
+\end{euleroutput}
+\begin{eulercomment}
+Dengan
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+A=\begin{pmatrix}1&2\\3&4\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+b=\begin{pmatrix}3\\4\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+diperoleh
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+Ab=\begin{pmatrix}11\\25\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 10 OPERASI ELEMEN PER ELEMEN PADA MATRIKS}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Salah satu karakteristik penting bahasa matriks EMT adalah fungsi dan
+operator tertentu dapat diterapkan secara elemen-per-elemen pada
+matriks atau vektor.
+
+Hal ini berbeda dengan perkalian matriks. Perkalian elemen-per-elemen
+menggunakan operator biasa seperti * atau \textasciicircum{}, sedangkan perkalian
+matriks menggunakan operator titik.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{10.1 Perkalian Elemen}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>A*A
+\end{eulerprompt}
+\begin{euleroutput}
+              1             4 
+              9            16 
+\end{euleroutput}
+\begin{eulercomment}
+Perintah A*A menghasilkan perkalian elemen yang posisinya sama.
+
+Untuk
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+A=\begin{pmatrix}1&2\\3&4\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+diperoleh
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+A*A=\begin{pmatrix}1&4\\9&16\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, hasil tersebut bukan hasil perkalian matriks A dengan A.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{10.2 Pangkat Elemen}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>b^2
+\end{eulerprompt}
+\begin{euleroutput}
+              9 
+             16 
+\end{euleroutput}
+\begin{eulercomment}
+Pangkat juga diterapkan pada setiap elemen vektor. Jika
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+b=\begin{pmatrix}3\\4\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+maka
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+b^2=\begin{pmatrix}9\\16\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{10.3 Perkalian Matriks Sebenarnya}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>power(A,3)
+\end{eulerprompt}
+\begin{euleroutput}
+             37            54 
+             81           118 
+\end{euleroutput}
+\begin{eulercomment}
+Fungsi power() digunakan untuk menghitung perpangkatan matriks.
+
+Untuk A yang sama, diperoleh
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+A^3=\begin{pmatrix}37&54\\81&118\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{10.4 Operasi Matriks dengan Skalar}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>2*A
+\end{eulerprompt}
+\begin{euleroutput}
+              2             4 
+              6             8 
+\end{euleroutput}
+\begin{eulercomment}
+Perkalian matriks dengan skalar dilakukan terhadap setiap elemen
+matriks.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+2A=\begin{pmatrix}2&4\\6&8\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{10.5 Perkalian dengan Vektor}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>[1,2]*A
+\end{eulerprompt}
+\begin{euleroutput}
+              1             4 
+              3             8 
+\end{euleroutput}
+\begin{eulercomment}
+Karena [1,2] merupakan vektor baris, elemen-elemennya diterapkan pada
+kolom matriks A.
+
+Sebaliknya, jika digunakan vektor kolom, elemennya diterapkan pada
+baris matriks.
+\end{eulercomment}
+\begin{eulerprompt}
+>A*[2,3]
+\end{eulerprompt}
+\begin{euleroutput}
+              2             6 
+              6            12 
+\end{euleroutput}
+\begin{eulercomment}
+Pada perintah tersebut, vektor baris [2,3] diterapkan pada setiap
+baris matriks sesuai dengan aturan bahasa matriks EMT.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 11 VECTORISATION}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Salah satu kemampuan penting EMT adalah vectorisation. Jika suatu
+fungsi yang biasanya menerima bilangan skalar diterapkan pada vektor
+atau matriks, fungsi tersebut dapat diterapkan pada setiap elemen.
+
+Sebagai contoh, vektor
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+v=[1,2,3,4,5]
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dapat langsung dikenai operasi perpangkatan atau fungsi akar.
+\end{eulercomment}
+\begin{eulerprompt}
+>v=1:5
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  2,  3,  4,  5]
+\end{euleroutput}
+\begin{eulerprompt}
+>v^2
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  4,  9,  16,  25]
+\end{euleroutput}
+\begin{eulerprompt}
+>sqrt(v)
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  1.41421,  1.73205,  2,  2.23607]
+\end{euleroutput}
+\begin{eulercomment}
+Untuk
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+v=[1,2,3,4,5]
+\]
+\end{eulerformula}
+\begin{eulercomment}
+diperoleh
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+v^2=[1,4,9,16,25]
+\]
+\end{eulerformula}
+\begin{eulercomment}
+sedangkan
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\sqrt{v}=[1,\sqrt{2},\sqrt{3},2,\sqrt{5}]
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan output EMT berupa pendekatan numerik untuk elemen yang tidak
+menghasilkan bilangan bulat.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{11.2 Perkalian Elemen Vektor}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Vektor juga dapat digunakan untuk menghasilkan tabel nilai secara
+langsung. Misalnya, perkalian vektor baris dengan transpose-nya dapat
+menghasilkan tabel perkalian elemen.
+\end{eulercomment}
+\begin{eulerprompt}
+>(1:5)*(1:5)'
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2             3             4             5 
+              2             4             6             8            10 
+              3             6             9            12            15 
+              4             8            12            16            20 
+              5            10            15            20            25 
+\end{euleroutput}
+\begin{eulercomment}
+Hasilnya berupa tabel
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\begin{pmatrix}1&2&3&4&5\\2&4&6&8&10\\3&6&9&12&15\\4&8&12&16&20\\5&10&15&20&25\end{pmatrix}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil ini merupakan operasi elemen-per-elemen antara vektor baris dan
+vektor kolom, bukan perkalian matriks dalam pengertian biasa.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 12 PENERAPAN ALJABAR}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penerapan aljabar dapat digunakan untuk menyelesaikan berbagai masalah
+dalam kehidupan sehari-hari. Salah satu contoh yang terdapat pada
+notebook sumber adalah perhitungan pertumbuhan modal dengan bunga. EMT
+dapat digunakan untuk melakukan perhitungan secara numerik maupun
+membantu melihat pola perubahan nilai dari tahun ke tahun.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{12.1 Perhitungan Bunga}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Misalkan terdapat modal awal sebesar 5000 dengan tingkat bunga sebesar
+3\% per tahun. Jika bunga dihitung secara sederhana setiap tahun dengan
+faktor pertumbuhan 1,03, maka nilai modal setelah satu tahun dapat
+dihitung dengan mengalikan modal awal dengan faktor tersebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>K=5000
+\end{eulerprompt}
+\begin{euleroutput}
+  5000
+\end{euleroutput}
+\begin{eulerprompt}
+>q=1.03
+\end{eulerprompt}
+\begin{euleroutput}
+  1.03
+\end{euleroutput}
+\begin{eulerprompt}
+>K*q
+\end{eulerprompt}
+\begin{euleroutput}
+  5150
+\end{euleroutput}
+\begin{eulercomment}
+Hasil yang diperoleh adalah 5150.
+
+Artinya, modal sebesar 5000 setelah satu tahun dengan bunga 3\% menjadi
+5150.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{12.2 Menghitung Modal Setelah Beberapa Tahun}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jika bunga diberikan setiap tahun dan bunga ikut menjadi bagian dari
+modal, maka pertumbuhan modal dapat dihitung menggunakan perpangkatan.
+
+Secara umum:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+K_n=K_0q^n
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan:\\
+- (K\_0) = modal awal\\
+- (q)   = faktor pertumbuhan\\
+- (n)   = banyak tahun\\
+- (K\_n) = modal setelah (n) tahun
+\end{eulercomment}
+\begin{eulerprompt}
+>K=5000;
+>q=1.03;
+>n=10;
+>K*q^n
+\end{eulerprompt}
+\begin{euleroutput}
+  6719.58189672
+\end{euleroutput}
+\begin{eulercomment}
+Hasilnya sekitar 6719,58.
+
+Jadi, setelah 10 tahun, modal awal 5000 akan menjadi sekitar 6719,58
+jika pertumbuhannya 3\% setiap tahun.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{12.3 Menghitung Modal untuk Beberapa Tahun}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+EMT dapat menghitung beberapa nilai sekaligus dengan menggunakan
+vektor. Dengan demikian, pertumbuhan modal dari tahun ke-0 sampai
+tahun ke-10 dapat ditampilkan dalam satu perintah.
+\end{eulercomment}
+\begin{eulerprompt}
+>K=5000;
+>q=1.03;
+>K*q^(0:10)
+\end{eulerprompt}
+\begin{euleroutput}
+  [5000,  5150,  5304.5,  5463.64,  5627.54,  5796.37,  5970.26,
+  6149.37,  6333.85,  6523.87,  6719.58]
+\end{euleroutput}
+\begin{eulercomment}
+Output berupa sekumpulan nilai modal mulai dari tahun ke-0 sampai
+tahun ke-10. Nilai tersebut menunjukkan bahwa modal terus bertambah
+setiap tahun karena adanya bunga.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{12.4 Membuat Fungsi Pertumbuhan Modal}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Perhitungan yang dilakukan berulang dapat dibuat menjadi sebuah
+fungsi. Fungsi tersebut menerima modal awal sebagai input dan
+menghasilkan nilai modal setelah satu tahun.
+\end{eulercomment}
+\begin{eulerprompt}
+>q=1.03;
+>function oneyear(K):=round(K*q,2)
+\end{eulerprompt}
+\begin{eulercomment}
+Fungsi `oneyear(K)` mengalikan modal dengan faktor pertumbuhan 1,03
+kemudian membulatkan hasilnya menjadi dua angka desimal.
+\end{eulercomment}
+\begin{eulerprompt}
+>oneyear(1234.57)
+\end{eulerprompt}
+\begin{euleroutput}
+  1271.61
+\end{euleroutput}
+\begin{eulercomment}
+Hasilnya adalah 1271,61. Artinya, modal sebesar 1234,57 setelah
+mengalami pertumbuhan sebesar 3\% selama satu tahun menjadi 1271,61.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{12.5 Kesimpulan Penerapan Aljabar}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dari contoh tersebut dapat dilihat bahwa EMT dapat digunakan untuk
+memodelkan dan menyelesaikan masalah aljabar dalam kehidupan
+sehari-hari. Perhitungan dapat dilakukan menggunakan variabel, operasi
+matematika, perpangkatan, vektor, dan fungsi buatan sendiri.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB 13 BANK SOAL ALJABAR}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{13.1 Sistem Persamaan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 1\\
+Selesaikan sistem persamaan berikut:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\begin{cases}5x+2y+2z=13\\6x-4y+5z=31\\x+y+z=2\end{cases}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil penyelesaian akan memberikan nilai x, y, dan z yang memenuhi
+ketiga persamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([5*x+2*y+2*z=13,6*x-4*y+5*z=31,x+y+z=2],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        [[x = 3, y = - 2, z = 1]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Soal 2\\
+Selesaikan sistem persamaan berikut:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\begin{cases}2x+y+z=-3\\x+2y+3z=4\\x-y+2z=-3\end{cases}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil penyelesaian merupakan nilai x, y, dan z yang memenuhi ketiga
+persamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([2*x+y+z=-3,x+2*y+3*z=4,x-y+2*z=-3],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        [[x = - 3, y = 2, z = 1]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Soal 3\\
+Selesaikan sistem persamaan berikut:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\begin{cases}3x-2y+z=0\\2x+y+2z=3\\x+6y+3z=4\end{cases}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Nilai x, y, dan z diperoleh dengan menyelesaikan ketiga persamaan
+secara simultan.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([3*x-2*y+z=0,2*x+y+2*z=3,x+6*y+3*z=4],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       [[x = - 2, y = - 1, z = 4]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Soal 4\\
+Selesaikan sistem persamaan berikut:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\begin{cases}x-2y+3z=6\\2x-y-z=-3\\x+y+z=6\end{cases}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penyelesaian diperoleh dengan mencari nilai x, y, dan z yang memenuhi
+ketiga persamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([x-2*y+3*z=6,2*x-y-z=-3,x+y+z=6],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [[x = 1, y = 2, z = 3]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Soal 5\\
+Selesaikan sistem persamaan berikut:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\begin{cases}3x+2y+2z=3\\2x-4y+z=0\\x+2y-z=5\end{cases}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil penyelesaian memberikan nilai x, y, dan z yang memenuhi seluruh
+persamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([3*x+2*y+2*z=3,2*x-4*y+z=0,x+2*y-z=5],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     1
+                        [[x = 2, y = -, z = - 2]]
+                                     2
+  
+\end{euleroutput}
+\begin{eulerformula}
+\[
+\textbf{13.2 Matriks}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 1\\
+Food Service Management. Tabel berikut menyatakan biaya per porsi
+dalam dolar untuk lima jenis makanan pada empat menu.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\begin{array}{c|ccccc}\text{Menu} & \text{Daging} & \text{Kentang} & \text{Sayuran} & \text{Salad} & \text{Dessert}\\1 & 0.98 & 0.23 & 0.30 & 0.28 & 0.45\\2 & 1.03 & 0.19 & 0.27 & 0.34 & 0.41\\3 & 1.01 & 0.21 & 0.35 & 0.31 & 0.39\\4 & 0.99 & 0.25 & 0.29 & 0.33 & 0.42\end{array}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pada suatu hari dipesan 32 menu 1, 19 menu 2, 43 menu 3, dan 38 menu
+4. Buat matriks M yang menyatakan informasi biaya tersebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>M=[0.98,0.23,0.30,0.28,0.45;1.03,0.19,0.27,0.34,0.41;1.01,0.21,0.35,0.31,0.39;0.99,0.25,0.29,0.33,0.42]
+\end{eulerprompt}
+\begin{euleroutput}
+           0.98          0.23           0.3          0.28          0.45 
+           1.03          0.19          0.27          0.34          0.41 
+           1.01          0.21          0.35          0.31          0.39 
+           0.99          0.25          0.29          0.33          0.42 
+\end{euleroutput}
+\begin{eulercomment}
+Matriks M berukuran 4 x 5. Setiap baris menyatakan satu menu,
+sedangkan setiap kolom menyatakan jenis makanan beserta biaya per
+porsinya.
+
+Soal 2\\
+Berdasarkan soal sebelumnya, buat matriks baris N yang menyatakan
+jumlah setiap menu yang dipesan, yaitu 32 menu 1, 19 menu 2, 43 menu
+3, dan 38 menu 4.
+\end{eulercomment}
+\begin{eulerprompt}
+>N=[32,19,43,39]
+\end{eulerprompt}
+\begin{euleroutput}
+  [32,  19,  43,  39]
+\end{euleroutput}
+\begin{eulercomment}
+Matriks N berukuran 1 x 4. Setiap elemen menunjukkan banyaknya pesanan
+untuk masing-masing menu.
+
+Soal 3\\
+Gunakan matriks M dan N pada soal sebelumnya untuk menentukan hasil
+perkalian NM.
+\end{eulercomment}
+\begin{eulerprompt}
+>N.M
+\end{eulerprompt}
+\begin{euleroutput}
+  [132.97,  29.75,  41.09,  41.62,  55.34]
+\end{euleroutput}
+\begin{eulercomment}
+Hasil NM merupakan matriks baris berukuran 1 x 5. Setiap elemen
+menyatakan total biaya untuk masing-masing jenis makanan dari seluruh
+menu yang dipesan.
+
+Soal 4\\
+Jumlahkan seluruh elemen dari hasil NM untuk memperoleh total biaya
+seluruh makanan yang dipesan.
+\end{eulercomment}
+\begin{eulerprompt}
+>sum(N.M)
+\end{eulerprompt}
+\begin{euleroutput}
+  300.77
+\end{euleroutput}
+\begin{eulercomment}
+Hasil tersebut merupakan total biaya seluruh komponen makanan untuk
+semua menu yang dipesan pada hari tersebut.
+
+Soal 5\\
+Selesaikan sistem persamaan berikut menggunakan bentuk matriks:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\begin{cases}5x+2y=12\\4x-3y=8\end{cases}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sistem dapat ditulis dalam bentuk AX=b.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[5,2;4,-3]
+\end{eulerprompt}
+\begin{euleroutput}
+              5             2 
+              4            -3 
+\end{euleroutput}
+\begin{eulerprompt}
+>b=[12;8]
+\end{eulerprompt}
+\begin{euleroutput}
+             12 
+              8 
+\end{euleroutput}
+\begin{eulerprompt}
+>A\(\backslash\)b
+\end{eulerprompt}
+\begin{euleroutput}
+        2.26087 
+       0.347826 
+\end{euleroutput}
+\begin{eulercomment}
+Hasil A\textbackslash{}b memberikan nilai x dan y yang memenuhi sistem persamaan.
+Operator \textbackslash{} digunakan EMT untuk menyelesaikan sistem linear AX=b dengan
+metode Gauss.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{13.3 Pertidaksamaan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal1\\
+Selesaikan pertidaksamaan:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+4-x^2<0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pertidaksamaan diubah menjadi bentuk polinomial dan diselesaikan
+menggunakan fourier\_elim().
+\end{eulercomment}
+\begin{eulerprompt}
+>&load(fourier_elim)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+          C:/Program Files/Euler x64/maxima/share/maxima/5.35.1/share/f\(\backslash\)
+  ourier_elim/fourier_elim.lisp
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>$&fourier_elim([4-x^2<0],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ 2<x \right] \lor \left[ x<-2 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan:\\
+Jadi, himpunan penyelesaiannya adalah semua nilai x yang kurang dari
+-2 atau lebih dari 2.
+
+Soal 2\\
+Selesaikan pertidaksamaan:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2<1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pertidaksamaan diselesaikan secara simbolik menggunakan
+fourier\_elim().
+\end{eulercomment}
+\begin{eulerprompt}
+>&fourier_elim([x^2<1],[x])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [- 1 < x, x < 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Penjelasan:\\
+Jadi, nilai x harus berada di antara -1 dan 1.
+
+Soal 3\\
+Selesaikan pertidaksamaan:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2>25
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pertidaksamaan diselesaikan menggunakan fourier\_elim().
+\end{eulercomment}
+\begin{eulerprompt}
+>$&fourier_elim([x^2>25],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ 5<x \right] \lor \left[ x<-5 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan:\\
+Jadi, penyelesaiannya adalah x kurang dari -5 atau x lebih dari 5.
+
+Soal 4\\
+Selesaikan pertidaksamaan:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2+4x+7\geq5x+9
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pertidaksamaan disederhanakan terlebih dahulu menjadi bentuk
+polinomial, kemudian diselesaikan menggunakan fourier\_elim().
+\end{eulercomment}
+\begin{eulerprompt}
+>$&fourier_elim([x^2+4*x>5*x+9],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x^2-x-9>0 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan:\\
+Jadi, nilai x yang memenuhi adalah x kurang dari atau sama dengan -1,
+atau x lebih dari atau sama dengan 2.
+
+Soal 5\\
+Selesaikan pertidaksamaan:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2-x-5\geq x-2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pertidaksamaan diselesaikan secara simbolik menggunakan
+fourier\_elim().
+\end{eulercomment}
+\begin{eulerprompt}
+>$&fourier_elim([x^2-x-5>=x-2],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-1 \right] \lor \left[ x=3 \right] \lor \left[ 3<x
+  \right] \lor \left[ x<-1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan:\\
+adi, himpunan penyelesaiannya adalah x kurang dari atau sama dengan
+-1, atau x lebih dari atau sama dengan 3.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{13.4 Faktorisasi Polinom}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 1\\
+Faktorkan bentuk aljabar berikut:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2+9x+20
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk aljabar difaktorkan menggunakan perintah factor() pada EMT.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&factor(x^2+9*x+20)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(x+4\right)\,\left(x+5\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan:\\
+Hasil menunjukkan bahwa\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2+9x+20
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dapat ditulis sebagai (x+4)(x+5).
+
+Soal 2\\
+Faktorkan bentuk aljabar berikut:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y^2+y-6
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk aljabar difaktorkan menggunakan perintah factor().
+\end{eulercomment}
+\begin{eulerprompt}
+>$&factor(y^2+y-6)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(y-2\right)\,\left(y+3\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan:\\
+Jadi, bentuk faktornya adalah (y+3)(y-2).
+
+Soal 3\\
+Faktorkan bentuk aljabar berikut:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y^2-6y+5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk aljabar difaktorkan menggunakan perintah factor().
+\end{eulercomment}
+\begin{eulerprompt}
+>$&factor(y^2-6*y+5)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(y-5\right)\,\left(y-1\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan:\\
+Jadi,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y^2-6y+5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dapat difaktorkan menjadi (y-1)(y-5).
+
+Soal 4\\
+Faktorkan bentuk aljabar berikut:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2-4x-21
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk aljabar difaktorkan menggunakan perintah factor().
+\end{eulercomment}
+\begin{eulerprompt}
+>$&factor(x^2-4*x-21)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(x-7\right)\,\left(x+3\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan:\\
+Jadi, bentuk faktornya adalah (x-7)(x+3).
+
+Soal 5\\
+Faktorkan bentuk aljabar berikut:
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+2a^2+9a+4
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk aljabar difaktorkan menggunakan perintah factor().
+\end{eulercomment}
+\begin{eulerprompt}
+>$&factor(2*a^2+9*a+4)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(a+4\right)\,\left(2\,a+1\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan:\\
+Jadi,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+2a^2+9a+4
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dapat difaktorkan menjadi (2a+1)(a+4).
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{13.5 Bilangan Kompleks}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bilangan kompleks mempunyai bentuk\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+z=a+bi
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan a sebagai bagian real dan b sebagai koefisien bagian imajiner,
+sedangkan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+i^2=-1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dalam EMT, satuan imajiner ditulis dengan I. Untuk menjumlahkan
+bilangan kompleks, bagian real dijumlahkan dengan bagian real dan
+bagian imajiner dengan bagian imajiner.
+
+Soal 1\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\quad (-5-i)+(6+2i)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>z1:=-5-I;
+>z2:=6+2*I;
+>z1+z2
+\end{eulerprompt}
+\begin{euleroutput}
+  1+1i
+\end{euleroutput}
+\begin{eulercomment}
+Hasil menunjukkan bahwa bagian real dan bagian imajiner dijumlahkan
+secara terpisah.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(-5+6)+(-1+2)i=1+1i
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\boxed{1+1i}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 2\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\quad (-1-i)+(-3-i)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>z1:=-1-I;
+>z2:=-3-I;
+>z1+z2
+\end{eulerprompt}
+\begin{euleroutput}
+  -4-2i
+\end{euleroutput}
+\begin{eulercomment}
+Bagian real: -1+(-3)=-4\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\text{Bagian imajiner: } -1+(-1)=-2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sehingga,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\boxed{-4-2i}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 3\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\quad (-11+4i)+(6+8i)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>z1:=-11+4*I;
+>z2:=6+8*I;
+>z1+z2
+\end{eulerprompt}
+\begin{euleroutput}
+  -5+12i
+\end{euleroutput}
+\begin{eulercomment}
+Bagian real:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+-11+6=-5
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\text{Bagian imajiner: } 4+8=12
+\]
+\end{eulerformula}
+\begin{eulercomment}
+jadi,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\boxed{-5+12i}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 4\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\quad (12+3i)+(-8+5i)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>z1:=12+3*I;
+>z2:=-8+5*I;
+>z1+z2
+\end{eulerprompt}
+\begin{euleroutput}
+  4+8i
+\end{euleroutput}
+\begin{eulercomment}
+Bagian real:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+12+(-8)=4
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\text{Bagian imajiner: } 3+5=8
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Maka,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\boxed{4+8i}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 5\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\quad (7-2i)+(4-5i)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>z1:=7-2*I;
+>z2:=4-5*I;
+>z1+z2
+\end{eulerprompt}
+\begin{euleroutput}
+  11-7i
+\end{euleroutput}
+\begin{eulercomment}
+Bagian real:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+7+4=11
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\text{Bagian imajiner: } -2+(-5)=-7
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sehingga,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\boxed{11-7i}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{1.6 Persamaan dan Pertidaksamaan}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 1\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\quad x^2+5x+1=0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(x^2+5*x+1=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=\frac{-\sqrt{21}-5}{2} , x=\frac{\sqrt{21}-5}{2} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil EMT memberikan dua nilai penyelesaian untuk x.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=\frac{-5+\sqrt{21}}{2}\quad\text{atau}\quad x=\frac{-5-\sqrt{21}}{2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\boxed{x=\frac{-5+\sqrt{21}}{2},\quad x=\frac{-5-\sqrt{21}}{2}}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 2\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\quad 2x^2-x=3
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(2^x^2-x=3,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=2^{x^2}-3 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Persamaan diubah terlebih dahulu menjadi bentuk standar:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+2x^2-x-3=0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Kemudian diperoleh,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(2x-3)(x+1)=0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sehingga,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\boxed{x=\frac{3}{2}\quad\text{atau}\quad x=-1}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 3\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\quad 4-x^2<0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([4-x^2<0],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ 2<x \right] \lor \left[ x<-2 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil menunjukkan bahwa pertidaksamaan terpenuhi ketika nilai x berada
+di luar interval antara -2 dan 2.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x<-2\quad\text{atau}\quad x>2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\boxed{x<-2\quad\text{atau}\quad x>2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 4\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\quad x^2+4x+7\geq5x+9
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([x^2+4*x+7>=5*x+9],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-1 \right] \lor \left[ x=2 \right] \lor \left[ 2<x
+  \right] \lor \left[ x<-1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pindahkan semua suku ke satu ruas:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2-x-2\geq0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Faktorkan,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(x-2)(x+1)\geq0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Maka,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x\leq-1\quad\text{atau}\quad x\geq2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+JAdi,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\boxed{x\leq-1\quad\text{atau}\quad x\geq2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 5\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\quad x^2-x-5\geq x-2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&fourier_elim([x^2-x-5>=x-2],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-1 \right] \lor \left[ x=3 \right] \lor \left[ 3<x
+  \right] \lor \left[ x<-1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pindahkan semua suku ke ruas kiri:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2-2x-3\geq0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Faktorkan,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(x-3)(x+1)\geq0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Sehingga,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x\leq-1\quad\text{atau}\quad x\geq3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi,\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\boxed{x\leq-1\quad\text{atau}\quad x\geq3}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{13.7 Persamaan Nilai Mutlak}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Persamaan nilai mutlak digunakan untuk menentukan nilai x yang
+memenuhi suatu persamaan yang memuat nilai mutlak.
+
+Untuk a \textgreater{}= 0, persamaan \textbar{}X\textbar{} = a ekuivalen dengan:\\
+X = -a atau X = a
+
+Artinya, nilai di dalam tanda nilai mutlak dapat bernilai positif atau
+negatif, tetapi jaraknya dari nol tetap sama.
+
+Soal 1.\\
+Tentukan penyelesaian dari persamaan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|x-1|=4
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerprompt}
+>$&solve(abs(x-1)=4,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left| x-1\right| =4 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penyelesaian diperoleh dari dua kemungkinan:\\
+x - 1 = 4 atau x - 1 = -4\\
+Sehingga diperoleh:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=5 atau x=-3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, himpunan penyelesaiannya adalah \{-3,5\}.
+
+Soal 2.\\
+Tentukan penyelesaian dari persamaan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|x+2|=6
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(abs(x+2)=6,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left| x+2\right| =6 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Diperoleh dua kemungkinan:\\
+x + 2 = 6 atau x + 2 = -6\\
+Sehingga:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=4 atau x=-8
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, himpunan penyelesaiannya adalah \{-8,4\}.
+
+Soal 3.\\
+Tentukan penyelesaian dari persamaan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|3x+2|=1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(abs(3*x+2)=1,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left| 3\,x+2\right| =1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Diperoleh dua kemungkinan:\\
+3x + 2 = 1 atau 3x + 2 = -1\\
+Untuk kemungkinan pertama:\\
+3x = -1\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=-1/3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk kemungkinan kedua:\\
+3x = -3\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=-1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, himpunan penyelesaiannya adalah \{-1,-1/3\}.
+
+Soal 4.\\
+Tentukan penyelesaian dari persamaan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|x-1|+3=6
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(abs(x-1)+3=6,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left| x-1\right| =3 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pertama, kurangi kedua ruas dengan 3:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|x-1|=3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Kemudian terdapat dua kemungkinan:\\
+x - 1 = 3 atau x - 1 = -3\\
+Sehingga:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=4 atau x=-2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, himpunan penyelesaiannya adalah \{-2,4\}.
+
+Soal 5.\\
+Tentukan penyelesaian dari persamaan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|4x-3|+1=7
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$&solve(abs(4*x-3)+1=7,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left| 4\,x-3\right| =6 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Kurangi kedua ruas dengan 1:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|4x-3|=6
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Diperoleh dua kemungkinan:\\
+4x - 3 = 6 atau 4x - 3 = -6\\
+Untuk kemungkinan pertama:\\
+4x = 9\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=9/4
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk kemungkinan kedua:\\
+4x = -3\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=-3/4
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, himpunan penyelesaiannya adalah \{-3/4,9/4\}.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{13.8 Pertidaksamaan Nilai Mutlak}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pertidaksamaan nilai mutlak digunakan untuk menentukan interval nilai
+x yang memenuhi suatu pertidaksamaan yang memuat nilai mutlak.\\
+Untuk nilai a \textgreater{} 0 berlaku:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|X|<a \Longleftrightarrow -a<X<a
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|X|>a \Longleftrightarrow X<-a \text{ atau } X>a
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil penyelesaian dapat dituliskan dalam bentuk interval atau
+pertidaksamaan.
+
+Soal 1.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|x| \leq 7
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan himpunan penyelesaian dan tuliskan dalam bentuk interval.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&fourier_elim([abs(x)<=7],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=7 \right] \lor \left[ x=-7 \right] \lor \left[ -7<x , x<7
+  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil menunjukkan bahwa nilai x berada di antara -7 dan 7.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+-7 \leq x \leq 7
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, himpunan penyelesaiannya dalam bentuk interval adalah\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+[-7,7]
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 2\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|x| \leq 4.5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan himpunan penyelesaian dan tuliskan dalam bentuk interval.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&fourier_elim([abs(x)<=4.5],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=\frac{9}{2} \right] \lor \left[ x=-\frac{9}{2} \right] 
+ \lor \left[ -4.5<x , x<4.5 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil menunjukkan bahwa nilai x berada di antara -4.5 dan 4.5.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+-4.5 \leq x \leq 4.5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, himpunan penyelesaiannya dalam bentuk interval adalah\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+[-4.5,4.5]
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 3\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|x| \leq 2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan himpunan penyelesaian dan tuliskan dalam bentuk interval.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&fourier_elim([abx(x)<=2],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ {\it abx}\left(x\right)-2=0 \right] \lor \left[ 2-{\it abx}
+ \left(x\right)>0 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil menunjukkan bahwa nilai x berada di antara -2 dan 2.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+-2 \leq x \leq 2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, himpunan penyelesaiannya dalam bentuk interval adalah\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+[-2,2]
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 4\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|x| \leq 3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan himpunan penyelesaian dan tuliskan dalam bentuk interval.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&fourier_elim([abs(x)<=3],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=3 \right] \lor \left[ x=-3 \right] \lor \left[ -3<x , x<3
+  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil menunjukkan bahwa nilai x berada di antara -3 dan 3.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+-3 \leq x \leq 3
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, himpunan penyelesaiannya dalam bentuk interval adalah\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+[-3,3]
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal 5\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|x| \geq 4.5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Tentukan himpunan penyelesaian dan tuliskan dalam bentuk interval.
+\end{eulercomment}
+\begin{eulerprompt}
+>$&fourier_elim([abs(x)>=4.5],[x])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=\frac{9}{2} \right] \lor \left[ x=-\frac{9}{2} \right] 
+ \lor \left[ x<-4.5 \right] \lor \left[ 4.5<x \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil menunjukkan bahwa nilai x berada di luar interval antara -4.5
+dan 4.5.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x \leq -4.5 \quad \text{atau} \quad x \geq 4.5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, himpunan penyelesaiannya dalam bentuk interval adalah\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(-\infty,-4.5] \cup [4.5,\infty)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{KESIMPULAN}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pada materi ini telah dipelajari penggunaan Euler Math Toolbox (EMT)
+untuk menyelesaikan berbagai masalah aljabar secara sistematis. Materi
+dimulai dari operasi bentuk aljabar, seperti menyederhanakan,
+menjabarkan, dan memfaktorkan bentuk aljabar, kemudian dilanjutkan
+dengan penggunaan berbagai operasi dan fungsi matematika.
+
+EMT juga digunakan untuk melakukan perhitungan bilangan kompleks,
+membuat fungsi sendiri, serta menyelesaikan persamaan, sistem
+persamaan, pertidaksamaan, dan sistem pertidaksamaan. Selain itu,
+dipelajari pula penggunaan matriks dan vektor untuk melakukan berbagai
+operasi dan perhitungan.
+
+Melalui contoh-contoh soal yang telah diselesaikan, EMT dapat membantu
+melakukan perhitungan secara lebih cepat sekaligus memeriksa hasil
+penyelesaian secara langsung. Penggunaan EMT juga dapat membantu
+memahami hubungan antara konsep aljabar secara teoritis dengan
+penerapannya dalam penyelesaian masalah.
+
+Dengan demikian, penggunaan EMT dapat menjadi salah satu alat bantu
+dalam mempelajari dan menyelesaikan masalah-masalah aljabar, mulai
+dari operasi dasar hingga permasalahan yang melibatkan persamaan,
+pertidaksamaan, bilangan kompleks, matriks, vektor, dan penerapan
+aljabar.
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}

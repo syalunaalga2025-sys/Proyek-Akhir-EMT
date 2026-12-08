@@ -1,0 +1,2037 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+\graphicspath{{../}}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+Nama: Syaluna Alga Saputri\\
+NIM: 25030630012\\
+Program Studi: Matematika\\
+Kelas: E\\
+Mata Kuliah: Aplikasi Komputer\\
+Tugas: Pekan 11-12
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{VISUALISASI DAN PERHITUNGAN GEOMETRI DENGAN EMT}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB I. PENGENALAN FUNGSI GEOMETRI PADA EMT}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+1.1 Pengertian Geometri pada EMT\\
+MT menyediakan fungsi untuk melakukan visualisasi dan perhitungan
+geometri secara numerik maupun analitik. Fungsi-fungsi tersebut
+tersimpan dalam file geometry.e sehingga harus dipanggil sebelum
+digunakan.
+
+1.2 Memanggil Fungsi Geometri\\
+Perintah load geometry digunakan untuk memanggil file geometry.e.
+
+1.3 Mengatur Bidang Koordinat\\
+Bidang koordinat digunakan sebagai tempat menggambar objek geometri.
+Semua objek akan digambar pada bidang koordinat yang sama sampai
+didefinisikan bidang koordinat baru. Fungsi:\\
+- setPlotrange(x1,x2,y1,y2): mengatur rentang sumbu x dan y secara
+terpisah.\\
+- setPlotRange(r): mengatur batas sumbu x dan y dari -r sampai r
+dengan pusat (0,0).
+
+1.4 Fungsi untuk Menggambar Objek Geometri\\
+- plotPoint(P,"P"): menggambar titik P.\\
+- plotSegment(A,B,"AB"): menggambar ruas garis AB.\\
+- plotLine(g,"g"): menggambar garis g.\\
+- plotCircle(c,"c"): menggambar lingkaran c.\\
+- plotLabel(label,P,V,d): menuliskan label pada posisi P.
+
+1.5 Fungsi Geometri Analitik\\
+- lineThrough(A,B): menentukan garis melalui titik A dan B.\\
+- lineWithDirection(A,v): menentukan garis melalui A dengan arah
+vektor v.\\
+- getLineDirection(g): menentukan vektor arah garis.\\
+- getNormal(g): menentukan vektor normal garis.\\
+- perpendicular(A,g): menentukan garis tegak lurus g melalui A.\\
+- parallel(A,g): menentukan garis sejajar g melalui A.\\
+- lineIntersection(g,h): menentukan titik potong dua garis.\\
+- projectToLine(A,g): menentukan proyeksi titik A pada garis g.\\
+- distance(A,B): menghitung jarak dua titik.\\
+- areaTriangle(A,B,C): menghitung luas segitiga.\\
+- computeAngle(A,B,C): menghitung besar sudut ABC.\\
+- angleBisector(A,B,C): menentukan garis bagi sudut ABC.
+
+1.6 Fungsi Lingkaran\\
+- circleWithCenter(A,r): membentuk lingkaran dengan pusat A dan
+jari-jari r.\\
+- getCircleCenter(c): menentukan pusat lingkaran.\\
+- getCircleRadius(c): menentukan jari-jari lingkaran.\\
+- circleThrough(A,B,C): membentuk lingkaran melalui tiga titik.\\
+- lineCircleIntersections(g,c): menentukan titik potong garis dan
+lingkaran.\\
+- circleCircleIntersections(c1,c2): menentukan titik potong dua
+lingkaran.
+
+1.7 Fungsi Geometri Simbolik\\
+- getLineEquation(g,x,y): menentukan persamaan garis dalam x dan y.\\
+- getHesseForm(g,x,y,A): menentukan bentuk Hesse garis.\\
+- quad(A,B): menghitung kuadrat jarak AB.\\
+- spread(a,b,c): menghitung spread segitiga.\\
+- crosslaw(a,b,c,sa): hubungan tiga quad dan satu spread.\\
+- triplespread(sa,sb,sc): hubungan tiga spread dalam segitiga.\\
+- doublespread(sa): menentukan spread sudut rangkap.
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry
+\end{eulerprompt}
+\begin{euleroutput}
+  Numerical and symbolic geometry.
+\end{euleroutput}
+\begin{eulercomment}
+1.8 Contoh Menggambar Titik dan Ruas Garis\\
+Menentukan tiga titik A, B, dan C, kemudian menggambarkan titik serta
+ruas garis yang menghubungkannya.
+\end{eulercomment}
+\begin{eulerprompt}
+>setPlotRange(-0.5,2.5,-0.5,2.5);
+>A=[1,0]; plotPoint(A,"A");
+>B=[0,1]; plotPoint(B,"B");
+>C=[2,2]; plotPoint(C,"C");
+>plotSegment(A,B,"c");
+>plotSegment(B,C,"a");
+>plotSegment(A,C,"b"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Syaluna25030630012-003.png}
+\begin{eulerformula}
+\[
+\textbf{BAB II. LUAS, LINGKARAN LUAR, DAN LINGKARAN DALAM SEGITIGA}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+2.1 Menentukan Titik dan Menggambar Segitiga\\
+Segitiga dibentuk dari tiga titik sudut A, B, dan C. Setiap titik
+ditentukan menggunakan koordinat [x,y], kemudian dihubungkan dengan
+ruas garis.
+
+2.2 Menghitung Luas Segitiga\\
+Luas segitiga dapat dihitung menggunakan fungsi areaTriangle(A,B,C).
+Rumus:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+L=\frac{1}{2}\times alas\times tinggi
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Fungsi:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+L=areaTriangle(A,B,C)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+2.3 Menghitung Besar Sudut Segitiga\\
+Fungsi computeAngle(A,B,C) digunakan untuk menentukan besar sudut ABC.\\
+Untuk menampilkan hasil dalam derajat, gunakan degprint().
+
+2.4 Menentukan Lingkaran Luar Segitiga\\
+Lingkaran luar adalah lingkaran yang melalui ketiga titik sudut
+segitiga. Fungsi:\\
+- circleThrough(A,B,C): membentuk lingkaran luar.\\
+- getCircleCenter(c): menentukan titik pusat O.\\
+- getCircleRadius(c): menentukan jari-jari R.
+
+2.5 Menentukan Lingkaran Dalam Segitiga\\
+Lingkaran dalam adalah lingkaran yang menyinggung ketiga sisi
+segitiga. Titik pusatnya merupakan titik potong garis-garis bagi sudut
+segitiga. Langkah:\\
+1. Tentukan dua garis bagi sudut.\\
+2. Cari titik potong kedua garis tersebut sebagai pusat lingkaran
+dalam.\\
+3. Tentukan jari-jari dengan menghitung jarak pusat ke salah satu sisi
+segitiga.\\
+4. Gambar lingkaran dalam.
+
+Menggambar Segitiga dan Menghitung Luas serta Sudutnya
+\end{eulercomment}
+\begin{eulerprompt}
+>setPlotRange(-0.5,2.5,-0.5,2.5);
+>A=[1,0]; plotPoint(A,"A");
+>B=[0,1]; plotPoint(B,"B");
+>C=[2,2]; plotPoint(C,"C");
+>plotSegment(A,B,"c"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Syaluna25030630012-007.png}
+\begin{eulerprompt}
+>plotSegment(B,C,"a"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Syaluna25030630012-008.png}
+\begin{eulerprompt}
+>plotSegment(A,C,"b"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Syaluna25030630012-009.png}
+\begin{eulerprompt}
+>areaTriangle(A,B,C):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Syaluna25030630012-010.png}
+\begin{eulerprompt}
+>degprint(computeAngle(B,C,A))
+\end{eulerprompt}
+\begin{euleroutput}
+  36°52'11.63''
+\end{euleroutput}
+\begin{eulercomment}
+Menentukan Lingkaran Luar Segitiga
+\end{eulercomment}
+\begin{eulerprompt}
+>c=circleThrough(A,B,C);
+>R=getCircleRadius(c);
+>O=getCircleCenter(c);
+>plotPoint(O,"O");
+>plotCircle(c,"Lingkaran luar segitiga ABC"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Syaluna25030630012-011.png}
+\begin{eulerprompt}
+>O
+\end{eulerprompt}
+\begin{euleroutput}
+  [1.16667,  1.16667]
+\end{euleroutput}
+\begin{eulerprompt}
+>R
+\end{eulerprompt}
+\begin{euleroutput}
+  1.17851130198
+\end{euleroutput}
+\begin{eulercomment}
+Menentukan Lingkaran Dalam Segitiga
+\end{eulercomment}
+\begin{eulerprompt}
+>l=angleBisector(A,C,B);
+>g=angleBisector(C,A,B);
+>P=lineIntersection(l,g);
+>color(5); plotLine(l); plotLine(g); color(1); plotPoint(P,"P");
+>r=norm(P-projectToLine(P,lineThrough(A,B)));
+>plotCircle(circleWithCenter(P,r),"Lingkaran dalam segitiga ABC"):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Syaluna25030630012-012.png}
+\begin{eulerformula}
+\[
+\textbf{BAB III. GEOMETRI SIMBOLIK}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+3.1 Pengertian Geometri Simbolik\\
+Geometri simbolik adalah perhitungan geometri menggunakan simbol atau
+variabel. Dengan demikian, koordinat titik dapat dinyatakan dalam
+bentuk bilangan maupun variabel. Perhitungan simbolik dilakukan
+menggunakan Maxima. Fungsi garis dan lingkaran dapat digunakan seperti
+pada geometri sebelumnya.
+
+3.2 Persamaan Garis\\
+Persamaan garis dapat ditentukan berdasarkan dua titik yang dilalui
+garis tersebut. Fungsi:\\
+- `lineThrough(A,B)` : menentukan garis melalui titik A dan B.\\
+- `getLineEquation(g,x,y)` : menentukan persamaan garis g.\\
+Contoh:\\
+Diketahui titik A(1,0), B(0,1), dan C(2,2). Tentukan persamaan garis
+BC.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+c=BC
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>A &=[1,0];
+>B &=[0,1];
+>C &=[2,2];
+>c &= lineThrough(B,C);
+>$getLineEquation(c,x,y), $solve(%,y)| expand
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ y=\frac{x}{2}+1 \right] 
+\]
+\end{eulerformula}
+\eulerimg{1}{images/TugasAplikom6Syaluna25030630012-016-large.png}
+\begin{eulercomment}
+3.3 Garis Tegak Lurus\\
+Garis tegak lurus adalah dua garis yang berpotongan dan membentuk
+sudut 90°. Fungsi:\\
+perpendicular(A,g) : menentukan garis yang melalui titik A dan tegak
+lurus terhadap garis g.\\
+Contoh:\\
+Diketahui titik A(1,0), B(0,1), dan C(2,2). Tentukan garis yang
+melalui A dan tegak lurus terhadap BC. Syarat dua garis dengan gradien
+m\_1 dan m\_2 saling tegak lurus:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+m_1m_2=-1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>h&= perpendicular(A,lineThrough(B,C));
+>h
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [2, 1, 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+3.4 Titik Potong Dua Garis\\
+Titik potong dua garis adalah titik pertemuan antara kedua garis
+tersebut. Fungsi:\\
+lineIntersection(g,h): menentukan titik potong garis g dan h.\\
+Contoh:\\
+Tentukan titik potong garis BC dengan garis h yang melalui A dan tegak
+lurus BC.
+\end{eulercomment}
+\begin{eulerprompt}
+>Q&=lineIntersection(c,h);
+>$Q
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{2}{5} , \frac{6}{5} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+3.5 Proyeksi Titik pada Garis\\
+Proyeksi titik pada garis adalah titik hasil penarikan garis tegak
+lurus dari suatu titik menuju garis tertentu. Fungsi:\\
+projectToLine(A,g): menentukan proyeksi titik A pada garis g. Contoh:
+Tentukan proyeksi titik A pada garis BC.
+\end{eulercomment}
+\begin{eulerprompt}
+>$projectToLine(A,lineThrough(B,C))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{2}{5} , \frac{6}{5} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+3.6 Jarak Dua Titik\\
+Jarak dua titik adalah panjang ruas garis yang menghubungkan kedua
+titik tersebut. Fungsi:\\
+distance(A,B): menghitung jarak antara titik A dan B. Contoh: Tentukan
+jarak titik A dan Q.
+\end{eulercomment}
+\begin{eulerprompt}
+>$distance(A,Q)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{3}{\sqrt{5}}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+3.7 Lingkaran melalui Tiga Titik\\
+Lingkaran melalui tiga titik adalah lingkaran yang melewati ketiga
+titik yang tidak segaris. Fungsi:\\
+- circleThrough(A,B,C): menentukan lingkaran melalui titik A, B, dan
+C.\\
+- getCircleRadius(c): menentukan jari-jari lingkaran.\\
+- getCircleCenter(c): menentukan titik pusat lingkaran. Contoh:
+Tentukan lingkaran yang melalui titik A, B, dan C, kemudian tentukan
+jari-jarinya.
+\end{eulercomment}
+\begin{eulerprompt}
+>cc &= circleThrough(A,B,C);
+>$cc
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{7}{6} , \frac{7}{6} , \frac{5}{3\,\sqrt{2}} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Menentukan jari-jari lingkaran
+\end{eulercomment}
+\begin{eulerprompt}
+>r&= getCircleRadius(cc);
+>$r
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{5}{3\,\sqrt{2}}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+3.8 Sudut dan Garis Bagi Sudut\\
+Sudut dapat ditentukan menggunakan tiga titik, dengan titik kedua
+sebagai titik sudut. Fungsi:\\
+- computeAngle(A,B,C): menghitung besar sudut ABC.\\
+- angleBisector(A,B,C): menentukan garis bagi sudut ABC. Garis bagi
+sudut adalah garis yang membagi sudut menjadi dua bagian sama besar.
+Contoh: Tentukan besar sudut ACB dan persamaan garis bagi sudut ACB.
+\end{eulercomment}
+\begin{eulerprompt}
+>$computeAngle(A,B,C)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\arccos \left(\frac{1}{\sqrt{2}\,\sqrt{5}}\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Menentukan persamaan garis bagi sudut ABC
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(getLineEquation(angleBisector(A,B,C),x,y),y)[1]
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+y=\frac{-\left(2^{\frac{5}{2}}\,\sqrt{5}-10\right)\,x+2^{\frac{3}{2  }}\,\sqrt{5}+10}{2^{\frac{3}{2}}\,\sqrt{5}+10}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Menentukan titik potong dua garis bagi sudut
+\end{eulercomment}
+\begin{eulerprompt}
+>P&=lineIntersection(angleBisector(A,C,B),angleBisector(C,B,A));
+>$P
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{\sqrt{2}\,\sqrt{5}+2}{6} , \frac{\sqrt{2}\,\sqrt{5}+2  }{6} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+3.9 Titik Potong Garis dan Lingkaran\\
+Titik potong garis dan lingkaran adalah titik yang terletak pada garis
+sekaligus lingkaran. Fungsi:\\
+lineCircleIntersections(g,c): menentukan titik potong garis g dan
+lingkaran c. Hasil fungsi terdiri atas dua titik potong dan banyaknya
+titik potong. Contoh:\\
+Diketahui:\\
+- Lingkaran berpusat di A(1,0) dengan jari-jari 4.\\
+- Garis l melalui B(1,2) dan C(2,1).\\
+Tentukan titik potong garis dan lingkaran tersebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>A &:= [1,0];
+>c = circleWithCenter(A,4);
+>B &:= [1,2];
+>C &:= [2,1];
+>l = lineThrough(B,C);
+>\{P1,P2,f\}=lineCircleIntersections(l,c);
+>P1
+\end{eulerprompt}
+\begin{euleroutput}
+  [4.64575,  -1.64575]
+\end{euleroutput}
+\begin{eulerprompt}
+>P2
+\end{eulerprompt}
+\begin{euleroutput}
+  [-0.645751,  3.64575]
+\end{euleroutput}
+\begin{eulercomment}
+3.10 Sudut Keliling\\
+Sudut-sudut keliling yang menghadap busur yang sama memiliki besar
+sudut yang sama. Contoh: Dua titik C dipilih pada lingkaran yang sama.
+Sudut P1CP2 dan P1C'P2 dibandingkan untuk menunjukkan bahwa keduanya
+sama besar.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\angle P_1CP_2=\angle P_1C'P_2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>C=A+normalize([-4,-3])*4;
+>plotPoint(C);
+>plotSegment(P1,C);
+>plotSegment(P2,C);
+>degprint(computeAngle(P1,C,P2))
+\end{eulerprompt}
+\begin{euleroutput}
+  69°17'42.68''
+\end{euleroutput}
+\begin{eulercomment}
+Kedua perhitungan menghasilkan sudut yang sama, yaitu:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+69°17'42.68''
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, sudut-sudut keliling yang menghadap busur yang sama memiliki
+besar sudut yang sama.
+
+3.11Garis Sumbu Ruas Garis\\
+Garis sumbu ruas garis AB merupakan garis yang melalui titik tengah AB
+dan tegak lurus terhadap AB. Langkah-langkah konstruksi:\\
+1. Gambar lingkaran berpusat di A dan melalui B.\\
+2. Gambar lingkaran berpusat di B dan melalui A.\\
+3. Hubungkan kedua titik potong lingkaran.\\
+Garis yang terbentuk merupakan garis sumbu AB.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[2,2];
+>B=[-1,-2];
+>c1=circleWithCenter(A,distance(A,B));
+>c2=circleWithCenter(B,distance(A,B));
+>\{P1,P2,f\}=circleCircleIntersections(c1,c2);
+>l=lineThrough(P1,P2);
+>setPlotRange(5);
+>plotCircle(c1);
+>plotCircle(c2);
+>plotPoint(A);
+>plotPoint(B);
+>plotSegment(A,B);
+>plotLine(l):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Syaluna25030630012-027.png}
+\begin{eulercomment}
+Pembuktian secara simbolik menggunakan koordinat umum:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+A=(a_1,a_2)
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+B=(b_1,b_2)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk dua lingkaran dengan pusat A dan B serta jari-jari yang sama,
+yaitu jarak AB. Tentukan kedua titik potong lingkaran, yaitu P1 dan
+P2.
+\end{eulercomment}
+\begin{eulerprompt}
+>A &= [a1,a2];
+>B &= [b1,b2];
+>c1 &= circleWithCenter(A,distance(A,B));
+>c2 &= circleWithCenter(B,distance(A,B));
+>P &= circleCircleIntersections(c1,c2);
+>P1 &= P[1];
+>P2 &= P[2]:
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Syaluna25030630012-030.png}
+\begin{eulercomment}
+Menentukan persamaan garis yang melalui P1 dan P2, kemudian
+menyelesaikannya terhadap y.
+\end{eulercomment}
+\begin{eulerprompt}
+>g &= getLineEquation(lineThrough(P1,P2),x,y);
+>$solve(g,y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ y=\frac{-\left(2\,{\it b_1}-2\,{\it a_1}\right)\,x+{\it b_2}  ^2+{\it b_1}^2-{\it a_2}^2-{\it a_1}^2}{2\,{\it b_2}-2\,{\it a_2}}   \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Membandingkan hasil tersebut dengan persamaan garis sumbu yang
+diperoleh menggunakan fungsi middlePerpendicular.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(getLineEquation(middlePerpendicular(A,B),x,y),y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ y=\frac{-\left(2\,{\it b_1}-2\,{\it a_1}\right)\,x+{\it b_2}  ^2+{\it b_1}^2-{\it a_2}^2-{\it a_1}^2}{2\,{\it b_2}-2\,{\it a_2}}   \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Kedua persamaan garis yang diperoleh sama. Jadi, garis yang melalui
+kedua titik potong lingkaran merupakan garis sumbu ruas garis AB.
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB IV GEOMETRI ANALITIK LANJUTAN}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+4.1 Rumus Heron\\
+Rumus Heron digunakan untuk menentukan luas segitiga jika panjang
+ketiga sisinya diketahui.\\
+Misalkan panjang sisi segitiga adalah a, b, dan c. Semiperimeter
+(setengah keliling) didefinisikan sebagai:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+s=\frac{a+b+c}{2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Luas segitiga:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+L=\sqrt{s(s-a)(s-b)(s-c)}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk lainnya:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+L=\frac{1}{4}\sqrt{(a+b+c)(-a+b+c)(a-b+c)(a+b-c)}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pemodelan Segitiga\\
+Untuk membuktikan Rumus Heron, dimisalkan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+C=(0,0),\quad B=(a,0),\quad A=(x,y)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan panjang sisi:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+AC=b,\quad AB=c,\quad BC=a
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Luas segitiga ABC adalah:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+L=\frac{1}{2}ay
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Nilai x dan y diperoleh dari sistem persamaan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x^2+y^2=b^2
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+(x-a)^2+y^2=c^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>setPlotRange(-1,10,-1,8);
+>plotPoint([0,0],"C(0,0)");
+>plotPoint([5.5,0],"B(a,0)");
+>plotPoint([7.5,6],"A(x,y)");
+>plotSegment([0,0],[5.5,0],"a",25);
+>plotSegment([5.5,0],[7.5,6],"c",15);
+>plotSegment([0,0],[7.5,6],"b",25);
+>plotSegment([7.5,6],[7.5,0],"y",25):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Syaluna25030630012-042.png}
+\begin{eulercomment}
+Dari sistem persamaan diperoleh:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x=\frac{a^2+b^2-c^2}{2a}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Selanjutnya, substitusikan nilai x ke persamaan pertama:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y=\sqrt{b^2-\left(\frac{a^2+b^2-c^2}{2a}\right)^2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Karena y merupakan tinggi segitiga, digunakan nilai akar positif.
+\end{eulercomment}
+\begin{eulerprompt}
+>ysol &= sqrt(b^2-((a^2+b^2-c^2)/(2*a))^2);
+>$'y=sqrt(factor(ysol^2))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+y=\frac{\sqrt{\left(-c+b+a\right)\,\left(c-b+a\right)\,\left(c+b-a  \right)\,\left(c+b+a\right)}}{2\,\left| a\right| }
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Membentuk Fungsi Heron\\
+Luas segitiga:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+L=\frac{1}{2}ay
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan memasukkan nilai y, diperoleh fungsi H(a,b,c) yang menyatakan
+luas segitiga berdasarkan panjang ketiga sisinya.
+\end{eulercomment}
+\begin{eulerprompt}
+>function H(a,b,c) &= sqrt(factor((ysol*a/2)^2));
+>$'H(a,b,c)=H(a,b,c)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+H\left(a , b , c\right)=\frac{\sqrt{\left(-c+b+a\right)\,\left(c-b+  a\right)\,\left(c+b-a\right)\,\left(c+b+a\right)}}{4}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Contoh 1. Diketahui panjang sisi segitiga:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a=2,\quad b=5,\quad c=6
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Luas segitiga dihitung menggunakan fungsi H(a,b,c).
+\end{eulercomment}
+\begin{eulerprompt}
+>$'Luas=H(2,5,6)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it Luas}=\frac{3\,\sqrt{39}}{4}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Contoh 2. Diketahui panjang sisi segitiga:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a=3,\quad b=4,\quad c=5
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Luas segitiga dihitung menggunakan Rumus Heron.
+\end{eulercomment}
+\begin{eulerprompt}
+>H(3,4,5)
+\end{eulerprompt}
+\begin{euleroutput}
+  6
+\end{euleroutput}
+\begin{eulercomment}
+Grafik Luas Segitiga\\
+Selanjutnya, dibuat grafik luas segitiga dengan panjang dua sisi
+tetap, yaitu 3 dan 4, sedangkan panjang sisi ketiga dinyatakan dengan
+x.\\
+Interval panjang sisi ketiga:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+1\leq x\leq 7
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Grafik menunjukkan perubahan luas segitiga terhadap panjang sisi
+ketiga.
+\end{eulercomment}
+\begin{eulerprompt}
+>aspect(1.5);
+>plot2d(&H(3,4,x),1,7):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Syaluna25030630012-052.png}
+\begin{eulercomment}
+Menentukan Luas Maksimum\\
+Untuk mencari luas maksimum, fungsi luas dikuadratkan agar proses
+diferensiasi lebih sederhana.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{d}{dc}\left(H(a,b,c)^2\right)=0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil penyelesaian memberikan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+c=\sqrt{a^2+b^2},\quad c=-\sqrt{a^2+b^2},\quad c=0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Untuk segitiga dengan sisi 3 dan 4, nilai sisi ketiga yang
+menghasilkan luas maksimum adalah:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+c=5
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$solve(diff(H(a,b,c)^2,c)=0,c)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ c=-\sqrt{b^2+a^2} , c=\sqrt{b^2+a^2} , c=0 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Luas Maksimum jika Keliling Tetap\\
+Misalkan keliling segitiga tetap sebesar d.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a+b+c=d
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan demikian:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+c=d-a-b
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Luas maksimum dicari dengan menurunkan kuadrat fungsi luas terhadap a
+dan b, kemudian menyelesaikan sistem persamaannya. Hasilnya
+menunjukkan bahwa luas maksimum diperoleh ketika:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a=b=c=\frac{d}{3}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jadi, untuk keliling tetap, segitiga dengan luas maksimum adalah
+segitiga sama sisi.
+\end{eulercomment}
+\begin{eulerprompt}
+>eqns &=[diff(H(a,b,d-(a+b))^2,a)=0,diff(H(a,b,d-(a+b))^2,b)=0];
+>$solve(eqns,[a,b])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ a=\frac{d}{3} , b=\frac{d}{3} \right]  , \left[ a=0   , b=\frac{d}{2} \right]  , \left[ a=\frac{d}{2} , b=0 \right]  ,   \left[ a=\frac{d}{2} , b=\frac{d}{2} \right]  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Metode Pengali Lagrange\\
+Selain menggunakan turunan parsial, luas maksimum juga dapat dicari
+menggunakan metode pengali Lagrange. Fungsi yang dimaksimumkan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+H(a,b,c)^2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan kendala:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a+b+c=d
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Syaratnya:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\frac{\partial H^2}{\partial a}=\lambda
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\frac{\partial H^2}{\partial b}=\lambda
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+\frac{\partial H^2}{\partial c}=\lambda
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasilnya memberikan \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a=b=c=d/3 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+sebagai kondisi luas maksimum.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve([diff(H(a,b,c)^2,a)=la,diff(H(a,b,c)^2,b)=la,diff(H(a,b,c)^2,c)=la,a+b+c=d],[a,b,c,d,la])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ a={\it \%r_1} , b={\it \%r_2} , c=-{\it \%r_2}-  {\it \%r_1} , d=0 , {\it la}=\frac{{\it \%r_1}\,{\it \%r_2}^2+  {\it \%r_1}^2\,{\it \%r_2}}{2} \right]  , \left[ a=0 , b={\it \%r_3}   , c={\it \%r_3} , d=2\,{\it \%r_3} , {\it la}=0 \right]  , \left[ a=  {\it \%r_4} , b=-{\it \%r_4} , c=0 , d=0 , {\it la}=0 \right]  ,   \left[ a={\it \%r_5} , b=0 , c={\it \%r_5} , d=2\,{\it \%r_5} ,   {\it la}=0 \right]  , \left[ a={\it \%r_6} , b={\it \%r_6} , c=0 , d=  2\,{\it \%r_6} , {\it la}=0 \right]  , \left[ a={\it \%r_7} , b=  {\it \%r_7} , c=-2\,{\it \%r_7} , d=0 , {\it la}={\it \%r_7}^3   \right]  , \left[ a={\it \%r_8} , b={\it \%r_8} , c={\it \%r_8} , d=  3\,{\it \%r_8} , {\it la}=\frac{{\it \%r_8}^3}{4} \right]  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Menggambar Segitiga Secara Simbolik\\
+Untuk menggambarkan segitiga dengan panjang sisi tertentu, digunakan
+koordinat:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+B=(0,0),\quad C=(a,0)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Titik A diperoleh dari hasil penyelesaian sistem persamaan sebelumnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>A &= [(a^2+b^2-c^2)/(2*a),ysol];
+>$A
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{-c^2+b^2+a^2}{2\,a} , \sqrt{b^2-\frac{\left(-c^2+b^2+a  ^2\right)^2}{4\,a^2}} \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>B &=[0,0];
+>C &= [a,0];
+\end{eulerprompt}
+\begin{eulercomment}
+Contoh\\
+nilai panjang sisi:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a=4,\quad b=3,\quad c=2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Kemudian titik A, B, dan C digambar beserta sisi-sisi segitiga.
+\end{eulercomment}
+\begin{eulerprompt}
+>a=4; b=3; c=2;
+>setPlotRange(0,5,-2,3);
+>plotPoint(mxmeval("B"),"B");
+>plotPoint(mxmeval("C"),"C");
+>plotPoint(mxmeval("A"),"A");
+>plotSegment(mxmeval("A"),mxmeval("C"));
+>plotSegment(mxmeval("B"),mxmeval("C"));
+>plotSegment(mxmeval("B"),mxmeval("A")):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Syaluna25030630012-071.png}
+\begin{eulercomment}
+Menentukan Pusat Lingkarang Luar\\
+Pusat lingkaran luar segitiga merupakan titik potong garis sumbu dari
+dua sisi segitiga. Misalkan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+h=\text{garis sumbu }AB
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+g=\text{garis sumbu }BC
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pusat lingkaran luar adalah titik potong kedua garis tersebut.
+\end{eulercomment}
+\begin{eulerprompt}
+>h &= middlePerpendicular(A,B);
+>g &= middlePerpendicular(B,C);
+>U &= lineIntersection(h,g);
+\end{eulerprompt}
+\begin{eulercomment}
+Jari-jari lingkaran luar diperoleh dari jarak pusat U ke salah satu
+titik sudut segitiga.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+R=distance(U,B)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan menggunakan perhitungan simbolik, diperoleh:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+R=\frac{abc}{\sqrt{(a+b+c)(-a+b+c)(a-b+c)(a+b-c)}}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>&assume(a>0);
+>$distance(U,B) | radcan
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{i\,a\,b\,c}{\sqrt{c-b-a}\,\sqrt{c-b+a}\,\sqrt{c+b-a}\,\sqrt{c  +b+a}}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hubungan Jari-Jari dan Sudut Segitiga\\
+Dari hubungan geometri segitiga, diperoleh rumus jari-jari lingkaran
+luar:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+R=\frac{a}{2\sin\alpha}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan a merupakan panjang sisi yang berhadapan dengan sudut \\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\alpha.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$c^2/sin(computeAngle(A,B,C))^2 | factor
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-\frac{4\,a^2\,b^2\,c^2}{\left(c-b-a\right)\,\left(c-b+a\right)\,  \left(c+b-a\right)\,\left(c+b+a\right)}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+4.2 Garis Euler dan Parabola\\
+4.2.1 Garis Euler\\
+Garis Euler merupakan garis yang melalui beberapa titik penting pada
+segitiga, antara lain:\\
+1. Titik berat (centroid).\\
+2. Pusat lingkaran luar (circumcenter).\\
+3. Titik tinggi (orthocenter).\\
+4. Pusat lingkaran sembilan titik (nine-point circle).\\
+Garis Euler berlaku untuk segitiga yang bukan segitiga sama sisi.
+
+Menentukan Titik Sudut Segitiga\\
+Diberikan segitiga ABC dengan titik sudut:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+A=(-1,-1)
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+B=(2,0)
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+C=(1,2)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Titik-titik tersebut digunakan untuk menentukan garis Euler.
+\end{eulercomment}
+\begin{eulerprompt}
+>A::=[-1,-1];
+>B::=[2,0];
+>C::=[1,2];
+>setPlotRange(3);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotSegment(A,B,"");
+>plotSegment(B,C,"");
+>plotSegment(C,A,""):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Syaluna25030630012-083.png}
+\begin{eulercomment}
+Menghitung Luas Segitiga\\
+Luas segitiga dapat dihitung menggunakan rumus determinan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+L=\frac{1}{2}\left|\begin{vmatrix}x_A&y_A&1\\x_B&y_B&1\\x_C&y_C&1\end{vmatrix}\right|
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil perhitungan luas segitiga ABC adalah:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+L=\frac{7}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$areaTriangle(A,B,C)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+-\frac{7}{2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Menentukan Persamaan Salah Satu Sisi Segitiga\\
+Garis yang melalui titik A dan B dinyatakan dengan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+c=lineThrough(A,B)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Persamaan garis diperoleh menggunakan fungsi getLineEquation.
+\end{eulercomment}
+\begin{eulerprompt}
+>c &= lineThrough(A,B);
+>$getLineEquation(c,x,y)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+3\,y-x=-2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk Hesse\\
+Bentuk Hesse digunakan untuk menentukan jarak bertanda suatu titik
+terhadap garis. Untuk garis AB dan titik C, jarak bertanda dihitung
+dengan fungsi getHesseForm.
+\end{eulercomment}
+\begin{eulerprompt}
+>$getHesseForm(c,x,y,C), $at(%,[x=C[1],y=C[2]])
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{7}{\sqrt{10}}
+\]
+\end{eulerformula}
+\eulerimg{1}{images/TugasAplikom6Syaluna25030630012-090-large.png}
+\begin{eulercomment}
+Menentukan Lingkaran Luar\\
+Lingkaran luar segitiga merupakan lingkaran yang melalui ketiga titik
+sudut A, B, dan C. Persamaan lingkaran diperoleh menggunakan fungsi
+circleThrough(A,B,C). Pusat lingkaran diperoleh menggunakan fungsi
+getCircleCenter.
+\end{eulercomment}
+\begin{eulerprompt}
+>LL &= circleThrough(A,B,C);
+>$getCircleEquation(LL,x,y);
+>O &= getCircleCenter(LL);
+>$O
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{3}{14} , \frac{5}{14} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Lingkaran luar dan pusatnya kemudian digambarkan pada bidang
+koordinat.
+\end{eulercomment}
+\begin{eulerprompt}
+>plotCircle(LL());
+>plotPoint(O(),"O"):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Syaluna25030630012-092.png}
+\begin{eulercomment}
+Menentukan Titik Tinggi\\
+Titik tinggi atau orthocenter adalah titik potong ketiga garis tinggi
+segitiga. Untuk menentukan titik tinggi, dicari titik potong dua garis
+yang masing-masing tegak lurus terhadap sisi di hadapannya.
+\end{eulercomment}
+\begin{eulerprompt}
+>H &= lineIntersection(perpendicular(A,lineThrough(C,B)),perpendicular(B,lineThrough(A,C)));
+>$H
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{11}{7} , \frac{2}{7} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Menentukan Garis Euler\\
+Garis Euler melalui titik tinggi H dan pusat lingkaran luar O.\\
+Persamaan garis Euler diperoleh dari:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+el=lineThrough(H,O)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Garis tersebut kemudian digambarkan bersama segitiga.
+\end{eulercomment}
+\begin{eulerprompt}
+>el &= lineThrough(H,O);
+>$getLineEquation(el,x,y);
+>plotPoint(H(),"H");
+>plotLine(el(),"Garis Euler"):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Syaluna25030630012-095.png}
+\begin{eulercomment}
+Menentukan Titik Berat\\
+Titik berat segitiga merupakan rata-rata koordinat ketiga titik
+sudutnya.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+M=\frac{A+B+C}{3}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Titik berat terletak pada garis Euler.
+\end{eulercomment}
+\begin{eulerprompt}
+>M &= (A+B+C)/3;
+>$getLineEquation(el,x,y) with [x=M[1],y=M[2]];
+>plotPoint(M(),"M"):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Syaluna25030630012-097.png}
+\begin{eulercomment}
+Hubungan antara titik berat, titik tinggi, dan pusat lingkaran luar
+adalah:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+MH=2MO
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Artinya, titik berat membagi ruas garis yang menghubungkan titik
+tinggi dan pusat lingkaran luar dengan perbandingan 2:1.
+\end{eulercomment}
+\begin{eulerprompt}
+>$distance(M,H)/distance(M,O)|radcan
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Menghitung Sudut Segitiga\\
+Besar sudut segitiga dapat dihitung menggunakan fungsi computeAngle.\\
+Sudut yang dibentuk oleh titik A, C, dan B dihitung dengan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\angle ACB=computeAngle(A,C,B)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$computeAngle(A,C,B), degprint(%())
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\arccos \left(\frac{4}{\sqrt{5}\,\sqrt{13}}\right)
+\]
+\end{eulerformula}
+\begin{euleroutput}
+  60°15'18.43''
+\end{euleroutput}
+\begin{eulercomment}
+Menentukan Pusat Lingkaran Dalam\\
+Pusat lingkaran dalam merupakan titik potong garis bagi sudut
+segitiga.\\
+Pusat lingkaran dalam diperoleh dari perpotongan dua garis bagi sudut:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+Q=lineIntersection(angleBisector(A,C,B),angleBisector(C,B,A))
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jari-jari lingkaran dalam merupakan jarak titik Q ke salah satu sisi
+segitiga.
+\end{eulercomment}
+\begin{eulerprompt}
+>Q &= lineIntersection(
+\end{eulerprompt}
+\begin{euleroutput}
+  angleBisector(A,C,B),
+  angleBisector(C,B,A)
+  )|radcan; 
+\end{euleroutput}
+\begin{eulerprompt}
+>$Q
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{\left(2^{\frac{3}{2}}+1\right)\,\sqrt{5}\,\sqrt{13}-15  \,\sqrt{2}+3}{14} , \frac{\left(\sqrt{2}-3\right)\,\sqrt{5}\,\sqrt{  13}+5\,2^{\frac{3}{2}}+5}{14} \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>r &= distance(Q,projectToLine(Q,lineThrough(A,B)))|ratsimp;
+>$r
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{\sqrt{\left(-41\,\sqrt{2}-31\right)\,\sqrt{5}\,\sqrt{13}+115  \,\sqrt{2}+614}}{7\,\sqrt{2}}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>LD &= circleWithCenter(Q,r);
+>plotCircle(LD()):
+\end{eulerprompt}
+\eulerimg{18}{images/TugasAplikom6Syaluna25030630012-105-large.png}
+\begin{eulercomment}
+4.2.2 Parabola\\
+Parabola merupakan tempat kedudukan titik-titik yang memiliki jarak
+sama terhadap sebuah titik tetap (fokus) dan sebuah garis tetap
+(direktriks). Pada contoh ini, akan dicari persamaan tempat kedudukan
+titik-titik yang berjarak sama terhadap titik C dan garis AB.
+Syaratnya:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+distance(T,C)=distance(T,AB)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>p &= getHesseForm(lineThrough(A,B),x,y,C)-distance([x,y],C);
+>$p='0
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{3\,y-x+2}{\sqrt{10}}-\sqrt{\left(2-y\right)^2+\left(1-x  \right)^2}=0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Persamaan tempat kedudukan diperoleh dari selisih jarak titik terhadap
+garis AB dan titik C yang sama dengan nol. Persamaan tersebut
+digambarkan sebagai kurva pada bidang koordinat.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(p,level=0,add=1,contourcolor=6):
+\end{eulerprompt}
+\eulerimg{18}{images/TugasAplikom6Syaluna25030630012-108-large.png}
+\begin{eulercomment}
+Menentukan Persamaan Parabola\\
+Persamaan sebelumnya memuat bentuk akar sehingga penyelesaian langsung
+terhadap y tidak dapat diperoleh dengan mudah. Untuk memperoleh bentuk
+fungsi, kedua ruas dikuadratkan. Hasilnya dapat memunculkan solusi
+tambahan (solusi semu), sehingga hasil harus diperiksa kembali ke
+persamaan awal.
+\end{eulercomment}
+\begin{eulerprompt}
+>akar &= solve(
+\end{eulerprompt}
+\begin{euleroutput}
+  getHesseForm(lineThrough(A,B),x,y,C)^2
+  -distance([x,y],C)^2,y
+  );
+\end{euleroutput}
+\begin{eulerprompt}
+>akar
+\end{eulerprompt}
+\begin{euleroutput}
+  
+          [y = - 3 x - sqrt(70) sqrt(9 - 2 x) + 26, 
+                                y = - 3 x + sqrt(70) sqrt(9 - 2 x) + 26]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Diperoleh dua kemungkinan penyelesaian. Salah satu cabang persamaan
+yang digunakan adalah:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y=-3x-\sqrt{70}\sqrt{9-2x}+26
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Persamaan tersebut menggambarkan parabola yang telah mengalami rotasi.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(&rhs(akar[1]),add=1):
+\end{eulerprompt}
+\eulerimg{18}{images/TugasAplikom6Syaluna25030630012-110-large.png}
+\begin{eulercomment}
+Membentuk Fungsi Parabola\\
+Cabang pertama persamaan parabola dibentuk menjadi fungsi:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+g(x)=-3x-\sqrt{70}\sqrt{9-2x}+26
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Fungsi ini digunakan untuk menentukan titik-titik pada kurva parabola.
+\end{eulercomment}
+\begin{eulerprompt}
+>function g(x) &= rhs(akar[1]);
+>$'g(x)=g(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+g\left(x\right)=-3\,x-\sqrt{70}\,\sqrt{9-2\,x}+26
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Memeriksa Kesamaan Jarak\\
+Diambil titik T pada kurva parabola dengan absis x=-1.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+T=(-1,g(-1))
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Selanjutnya, dihitung jarak titik T ke titik C.
+\end{eulercomment}
+\begin{eulerprompt}
+>T &=[-1,g(-1)];
+>dTC &= distance(T,C);
+>$fullratsimp(dTC)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sqrt{1503-54\,\sqrt{11}\,\sqrt{70}}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$float(%)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+2.135605779339061
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Berikutnya, ditentukan proyeksi titik T pada garis AB.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+U=projectToLine(T,lineThrough(A,B))
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Jarak titik T ke garis AB dihitung melalui jarak T ke titik
+proyeksinya, yaitu U.
+\end{eulercomment}
+\begin{eulerprompt}
+>U &= projectToLine(T,lineThrough(A,B));
+>$U
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \frac{80-3\,\sqrt{11}\,\sqrt{70}}{10} , \frac{20-\sqrt{11}\,  \sqrt{70}}{10} \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>dU2AB &= distance(T,U);
+>$fullratsimp(dU2AB)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sqrt{1503-54\,\sqrt{11}\,\sqrt{70}}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$float(%)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+2.135605779339061
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hasil perhitungan menunjukkan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+distance(T,C)=distance(T,AB)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Dengan demikian, titik T memenuhi syarat sebagai titik pada parabola,
+yaitu memiliki jarak yang sama terhadap titik C dan garis AB.
+Pemeriksaan yang sama dapat dilakukan dengan memilih titik T lain pada
+kurva tersebut.
+
+
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\textbf{BAB V TRIGONOMETRI RASIONAL}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+5.1 Trigonometri Rasional\\
+Trigonometri rasional menggunakan dua konsep utama:\\
+1. Quadrance (q): kuadrat dari jarak\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+q=d^2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+2. Spread (s): kuadrat sinus sudut antara dua garis\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+s=\sin^2\theta
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Teorema Pythagoras\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+a+b=c
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Cross Law:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(b+c-a)^2=4bc(1-s_a)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Keterangan:\\
+, b, c adalah quadrance sisi segitiga dan s\_a adalah spread sudut A.
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry;
+>a &= 3^2;
+>b &= 4^2;
+>c &= 5^2;
+>&a+b=c
+\end{eulerprompt}
+\begin{euleroutput}
+  
+  
+                                 25 = 25
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>sa &= a/c;
+>$sa
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{9}{25}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$crosslaw(a,b,c,sa)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+1024=1024
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$spread(a,b,c)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{9}{25}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+5.2 Rumus Heron\\
+Rumus Heron digunakan untuk menentukan luas segitiga berdasarkan
+panjang ketiga sisinya. Dalam trigonometri rasional, kuadrat luas
+segitiga diperoleh dari hasil perkalian quadrance sisi-sisinya dan
+spread.\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+L^2=\frac{(a+b+c)(-a+b+c)(a-b+c)(a+b-c)}{16}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>&remvalue(a,b,c,sb,ha);
+>$spread(b^2,c^2,a^2), $factor(%*c^2*a^2/4)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{\left(-c+b+a\right)\,\left(c-b+a\right)\,\left(c+b-a\right)\,  \left(c+b+a\right)}{16}
+\]
+\end{eulerformula}
+\eulerimg{1}{images/TugasAplikom6Syaluna25030630012-131-large.png}
+\begin{eulercomment}
+5.3 Aturan Triple Spread\\
+Tiga spread dalam suatu segitiga memenuhi aturan\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+(s_a+s_b+s_c)^2=2(s_a^2+s_b^2+s_c^2)+4s_as_bs_c
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Aturan ini digunakan untuk menentukan hubungan antara tiga spread,
+termasuk ketika sudut dijumlahkan atau dibagi.
+\end{eulercomment}
+\begin{eulerprompt}
+>$triplespread(sa,sb,sc)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left({\it sc}+{\it sb}+\frac{9}{25}\right)^2=2\,\left({\it sc}^2+  {\it sb}^2+\frac{81}{625}\right)+\frac{36\,{\it sb}\,{\it sc}}{25}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$solve(triplespread(x,x,x),x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=\frac{3}{4} , x=0 \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$triplespread(x,y,1)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(y+x+1\right)^2=2\,\left(y^2+x^2+1\right)+4\,x\,y
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$solve(%,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=1-y \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+5.4 Garis Bagi Sudut\\
+Garis bagi sudut membagi suatu sudut menjadi dua sudut yang sama
+besar. Spread sudut hasil pembagian dapat ditentukan menggunakan
+aturan triple spread. Selanjutnya, panjang garis bagi dapat dihitung
+menggunakan spread law.
+\end{eulercomment}
+\begin{eulerprompt}
+>C&:=[0,0];
+>A&:=[4,0];
+>B&:=[0,3];
+>$triplespread(x,x,a/(a+b))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(2\,x+\frac{a}{b+a}\right)^2=2\,\left(2\,x^2+\frac{a^2}{\left(  b+a\right)^2}\right)+\frac{4\,a\,x^2}{b+a}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$solve(%,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=\frac{-\sqrt{b}\,\sqrt{b+a}+b+a}{2\,b+2\,a} , x=\frac{  \sqrt{b}\,\sqrt{b+a}+b+a}{2\,b+2\,a} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+5.5 Sudut Tali Busur (Chord Angle)\\
+Chord Angle Theorem menyatakan bahwa spread sudut keliling sama dengan
+setengah spread sudut pusat yang menghadap tali busur yang sama.
+Hubungan spread\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+s_{\text{keliling}}=\frac{1}{4r}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan r merupakan quadrance jari-jari lingkaran.
+\end{eulercomment}
+\begin{eulerprompt}
+>$spread(b,a,c)*rabc | ratsimp
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{\left(-c^2-\left(-2\,b-2\,a\right)\,c-b^2+2\,a\,b-a^2\right)  \,{\it rabc}}{4\,a\,c}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$doublespread(b/(4*r))-spread(b,r,r) | ratsimp
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+0
+\]
+\end{eulerformula}
+\begin{eulercomment}
+5.6 Jarak Minimal pada Bidang\\
+Jarak minimal dicari dengan menentukan titik yang menghasilkan jumlah
+jarak terkecil terhadap beberapa titik tetap.\\
+- Satu titik: minimum berada di titik tersebut.\\
+- Dua titik: minimum berada pada ruas garis penghubung kedua titik.\\
+- Tiga titik: jika salah satu sudut segitiga lebih dari 120°, minimum
+berada di titik sudut tersebut. Jika semua sudut kurang dari 120°,
+minimum berada di titik Fermat.\\
+- Empat titik: titik minimum dapat dicari menggunakan optimasi
+numerik.\\
+Fungsi EMT:\\
+- d1, d2, d3, d4: fungsi jumlah jarak.\\
+- fcontour(): menggambar garis kontur.\\
+- plot3d(): menggambar permukaan.\\
+- neldermin(): mencari titik minimum numerik.
+\end{eulercomment}
+\begin{eulerprompt}
+>A=[-1,-1];
+>function d1(x,y):=sqrt((x-A[1])^2+(y-A[2])^2)
+>fcontour("d1",xmin=-2,xmax=0,ymin=-2,ymax=0):
+\end{eulerprompt}
+\eulerimg{18}{images/TugasAplikom6Syaluna25030630012-142-large.png}
+\begin{eulerprompt}
+>B=[1,-1];
+>function d2(x,y):=d1(x,y)+sqrt((x-B[1])^2+(y-B[2])^2)
+>fcontour("d2",xmin=-2,xmax=2,ymin=-3,ymax=1):
+\end{eulerprompt}
+\eulerimg{18}{images/TugasAplikom6Syaluna25030630012-143-large.png}
+\begin{eulerprompt}
+>C=[-4,1];
+>function d3(x,y):=d2(x,y)+sqrt((x-C[1])^2+(y-C[2])^2)
+>plot3d("d3",xmin=-5,xmax=3,ymin=-4,ymax=4):
+\end{eulerprompt}
+\eulerimg{18}{images/TugasAplikom6Syaluna25030630012-144-large.png}
+\begin{eulercomment}
+5.7 Bola Dandelin dengan Povray\\
+Bola Dandelin merupakan bola yang menyinggung kerucut dan bidang
+potongnya. Perhitungan dilakukan dengan:\\
+1. Menentukan garis pembentuk kerucut dan bidang potong.\\
+2. Menghitung jarak titik terhadap garis.\\
+3. Menentukan pusat dan jari-jari bola dari kesamaan jarak.\\
+4. Membuat visualisasi tiga dimensi menggunakan Povray.\\
+Visualisasi memerlukan program Povray yang telah terpasang.
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry;
+>g1 &= lineThrough([0,0],[1,a]);
+>g2 &= lineThrough([0,0],[-1,a]);
+>g &= lineThrough([-1,0],[1,1]);
+>P &= [0,u];
+>d1 &= distance(P,projectToLine(P,g1));
+>d &= distance(P,projectToLine(P,g));
+>sol &= solve(d1^2=d^2,u);
+>$sol
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ u=\frac{-\sqrt{5}\,\sqrt{a^2+1}+2\,a^2+2}{4\,a^2-1} , u=  \frac{\sqrt{5}\,\sqrt{a^2+1}+2\,a^2+2}{4\,a^2-1} \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+5.8 Geometri Bumi\\
+Geometri bumi menggunakan geometri bola untuk menentukan posisi,
+jarak, arah, dan luas pada permukaan bumi. Koordinat geografis
+dinyatakan dalam radian:\\
+- Lintang utara bernilai positif dan selatan negatif.\\
+- Bujur timur bernilai positif dan barat negatif.\\
+Fungsi EMT:\\
+- sposprint(): menampilkan koordinat geografis.\\
+- svector(): menghitung arah dan jarak pada bola ideal.\\
+- esdist(): menghitung perkiraan jarak di bumi.\\
+- esdir(): menghitung arah perjalanan.\\
+- esarea(): menghitung luas segitiga pada bumi.\\
+- saddvector() dan esadd(): menambahkan vektor ke posisi.\\
+- navigate(): menentukan titik-titik lintasan perjalanan.\\
+Lintasan terpendek di permukaan bumi mengikuti lingkaran besar. Karena
+itu, arah perjalanan perlu disesuaikan sepanjang perjalanan.
+\end{eulercomment}
+\begin{eulerprompt}
+>load "spherical.e";
+>FMIPA=[rad(-7,-46.467),rad(110,23.05)];
+>Solo=[rad(-7,-34.333),rad(110,49.683)];
+>sposprint(FMIPA)
+\end{eulerprompt}
+\begin{euleroutput}
+  S 7°46.467' E 110°23.050'
+\end{euleroutput}
+\begin{eulerprompt}
+>br=svector(FMIPA,Solo);
+>degprint(br[1])
+\end{eulerprompt}
+\begin{euleroutput}
+  65°20'26.60''
+\end{euleroutput}
+\begin{eulerprompt}
+>br[2]*rearth(7)->km
+\end{eulerprompt}
+\begin{euleroutput}
+  53.8192923514
+\end{euleroutput}
+\begin{eulerprompt}
+>esdist(FMIPA,Solo)->" km"
+\end{eulerprompt}
+\begin{euleroutput}
+  53.8940045493 km
+\end{euleroutput}
+\begin{eulerprompt}
+>sdegprint(esdir(FMIPA,Solo))
+\end{eulerprompt}
+\begin{euleroutput}
+       65.34°
+\end{euleroutput}
+\begin{eulercomment}
+5.9 Latihan\\
+1. Menggambar Segi-n Beraturan\\
+Diketahui:\\
+- Titik pusat O = (h,k)\\
+- Banyak sisi = n\\
+- Jari-jari lingkaran luar = r\\
+Penyelesaian:\\
+Sudut pusat setiap sisi:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\theta = \frac{360^\circ}{n}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Koordinat titik sudut ke-i:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+x_i = h+r\cos\left(\alpha+i\theta\right)
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+y_i = k+r\sin\left(\alpha+i\theta\right)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan:\\
+- n ganjil: pilih \textbackslash{}alpha = 90\textasciicircum{}\textbackslash{}circ.\\
+- n genap: pilih \textbackslash{}alpha = 0\textasciicircum{}\textbackslash{}circ.\\
+Hubungkan seluruh titik secara berurutan hingga membentuk segi-n
+beraturan.
+\end{eulercomment}
+\begin{eulerprompt}
+>O := [0,0];
+>n := 5;
+>r := 3;
+>alpha := 90°;
+>theta := 360°/n;
+>P := [];
+>for i=0 to n-1, P = P | (O+r*[cos(alpha+i*theta),sin(alpha+i*theta)]); end;
+>$P
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ 0 , u \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+2. Menggambar Parabola melalui Tiga Titik\\
+Misalkan diketahui tiga titik:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+A(x_1,y_1),\ B(x_2,y_2),\ C(x_3,y_3)
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk umum parabola:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y=ax^2+bx+c
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Substitusikan ketiga titik:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+y_1=ax_1^2+bx_1+c
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+y_2=ax_2^2+bx_2+c
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+y_3=ax_3^2+bx_3+c
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Selesaikan sistem persamaan tersebut untuk memperoleh a, b, dan c.
+Persamaan parabola diperoleh dengan memasukkan nilai a, b, dan c ke
+bentuk umum.
+\end{eulercomment}
+\begin{eulerprompt}
+>A := [0,1];
+>B := [1,2];
+>C := [2,5];
+>sol &= solve([a*A[1]^2+b*A[1]+c=A[2], a*B[1]^2+b*B[1]+c=B[2], a*C[1]^2+b*C[1]+c=C[2]
+],[a,b,c]);
+>$sol
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ a=\frac{A_{1}\,\left(C_{2}-B_{2}\right)-B_{1}\,C_{2}+
+ C_{1}\,B_{2}+\left(B_{1}-C_{1}\right)\,A_{2}}{A_{1}\,\left(C_{1}^2-B
+ _{1}^2\right)-B_{1}\,C_{1}^2+B_{1}^2\,C_{1}+A_{1}^2\,\left(B_{1}-C_{
+ 1}\right)} , b=\frac{-A_{1}^2\,\left(C_{2}-B_{2}\right)+B_{1}^2\,C_{
+ 2}-C_{1}^2\,B_{2}-\left(B_{1}^2-C_{1}^2\right)\,A_{2}}{A_{1}\,\left(
+ C_{1}^2-B_{1}^2\right)-B_{1}\,C_{1}^2+B_{1}^2\,C_{1}+A_{1}^2\,\left(
+ B_{1}-C_{1}\right)} , c=\frac{A_{1}\,\left(C_{1}^2\,B_{2}-B_{1}^2\,C
+ _{2}\right)+A_{1}^2\,\left(B_{1}\,C_{2}-C_{1}\,B_{2}\right)+\left(B
+ _{1}^2\,C_{1}-B_{1}\,C_{1}^2\right)\,A_{2}}{A_{1}\,\left(C_{1}^2-B_{
+ 1}^2\right)-B_{1}\,C_{1}^2+B_{1}^2\,C_{1}+A_{1}^2\,\left(B_{1}-C_{1}
+ \right)} \right]  \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+3. Segi-4 Garis Singgung\\
+Diketahui segi-4 ABCD.\\
+Penyelesaian:\\
+1. Tentukan garis bagi sudut pada setiap titik sudut.\\
+2. Periksa apakah keempat garis bagi tersebut berpotongan di satu
+titik, yaitu I.\\
+3. Jika berpotongan di satu titik, tentukan jarak titik I ke salah
+satu sisi sebagai jari-jari lingkaran dalam.\\
+4. Gambarkan lingkaran berpusat di I dengan jari-jari tersebut.\\
+Syarat garis singgung:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+d(I,AB)=d(I,BC)=d(I,CD)=d(I,DA)=r
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Catatan:\\
+ada soal tertulis syarat hasil kali panjang sisi-sisi yang berhadapan
+sama. Namun, untuk segi-4 garis singgung, hubungan yang dikenal adalah
+jumlah panjang sisi-sisi yang berhadapan sama:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+AB+CD=BC+DA
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hubungan tersebut dikenal sebagai teorema Pitot.
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry;
+>A := [0,0];
+>B := [4,0];
+>C := [3,3];
+>D := [0,2];
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotPoint(D,"D");
+>plotSegment(A,B);
+>plotSegment(B,C);
+>plotSegment(C,D);
+>plotSegment(D,A);
+>AB := distance(A,B);
+>BC := distance(B,C);
+>CD := distance(C,D);
+>DA := distance(D,A);
+>AB+CD
+\end{eulerprompt}
+\begin{euleroutput}
+  7.16227766017
+\end{euleroutput}
+\begin{eulerprompt}
+>BC+DA
+\end{eulerprompt}
+\begin{euleroutput}
+  5.16227766017
+\end{euleroutput}
+\begin{eulercomment}
+Contoh:\\
+Untuk titik A(0,0), B(4,0), C(3,3), dan D(0,2), diperoleh:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+AB=4
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+BC=\sqrt{10}
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+CD=\sqrt{10}
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+DA=2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Perbandingan jumlah sisi berhadapan:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+AB+CD=4+\sqrt{10}
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+BC+DA=2+\sqrt{10}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Keduanya tidak sama. Jadi, segi-4 tersebut bukan segi-4 garis
+singgung.
+
+4. Menggambar Elips\\
+Diketahui dua titik fokus P dan Q. Elips merupakan tempat kedudukan
+titik-titik yang jumlah jaraknya terhadap kedua fokus selalu konstan.\\
+Persamaan definisi elips:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+d(X,P)+d(X,Q)=2a
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan:\\
+- P dan Q merupakan titik fokus.\\
+- X merupakan titik pada elips.\\
+- 2a merupakan konstanta jumlah jarak.\\
+Untuk menggambar elips, tentukan beberapa titik X yang memenuhi
+persamaan tersebut, kemudian hubungkan titik-titiknya.
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry;
+>P := [-2,0];
+>Q := [2,0];
+>a := 3;
+>function f(x,y) := sqrt((x-P[1])^2+(y-P[2])^2)+sqrt((x-Q[1])^2+(y-Q[2])^2)-2*a;
+>fcontour("f",-4,4,-3,3):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Syaluna25030630012-165.png}
+\begin{eulercomment}
+5. Menggambar Hiperbola\\
+Diketahui dua titik fokus P dan Q. Hiperbola merupakan tempat
+kedudukan titik-titik yang selisih jaraknya terhadap kedua fokus
+selalu konstan.\\
+Persamaan definisi hiperbola:\\
+\end{eulercomment}
+\begin{eulerformula}
+\[
+|d(X,P)-d(X,Q)|=2a
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan:\\
+- P dan Q merupakan titik fokus.\\
+- X merupakan titik pada hiperbola.\\
+- 2a merupakan konstanta selisih jarak.\\
+Untuk menggambar hiperbola, tentukan beberapa titik X yang memenuhi
+persamaan tersebut, kemudian hubungkan titik-titiknya.
+\end{eulercomment}
+\begin{eulerprompt}
+>load geometry;
+>P:= [-2,0];
+>Q:= [2,0];
+>a:= 1;
+>function f(x,y) := abs(sqrt((x-P[1])^2+(y-P[2])^2)-sqrt((x-Q[1])^2+(y-Q[2])^2))-2*a;
+>fcontour("f",-5,5,-4,4):
+\end{eulerprompt}
+\eulerimg{27}{images/TugasAplikom6Syaluna25030630012-167.png}
+\end{eulernotebook}
+\end{document}
